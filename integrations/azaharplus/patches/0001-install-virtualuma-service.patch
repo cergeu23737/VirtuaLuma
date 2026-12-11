@@ -1,0 +1,19 @@
+diff --git a/src/core/core.cpp b/src/core/core.cpp
+index 0000000..0000000 100644
+--- a/src/core/core.cpp
++++ b/src/core/core.cpp
+@@ -48,6 +48,7 @@
+ #include "core/hle/service/sm/sm.h"
+ #include "core/hw/aes/key.h"
+ #include "core/loader/loader.h"
++#include "virtualuma_service.h"
+ #include "core/movie.h"
+ #include "core/savestate.h"
+ #ifdef ENABLE_SCRIPTING
+@@ -XXX,7 +XXX,8 @@
+     HW::AES::InitKeys();
+     Service::Init(*this, loading_title_id, lle_modules, !app_loader->DoingInitialSetup());
++    VirtuaLuma::Install(*this);
+ #ifdef ENABLE_GDBSTUB
+     GDBStub::DeferStart();
+ #endif
