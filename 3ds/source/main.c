@@ -3,6 +3,7 @@
 #include <stdio.h>
 
 #include "virtualuma_host.h"
+#include "virtualuma/protocol.h"
 
 typedef enum {
     PAGE_HOME = 0,
@@ -65,15 +66,15 @@ static void draw_page(Page page) {
                    (unsigned int)((host_protocol >> 8) & 0xFF),
                    (unsigned int)(host_protocol & 0xFF));
             printf("  Capabilities: 0x%08lX\n", (unsigned long)host_capabilities);
-            if ((host_capabilities & (1u << 1)) != 0) {
+            if ((host_capabilities & VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS) != 0) {
                 printf("  PLG_LDR: %s\n",
-                       (plugin_loader_flags & 1u) ? "available" : "unavailable");
+                       (plugin_loader_flags & VIRTUALUMA_PLUGIN_LOADER_AVAILABLE) ? "available" : "unavailable");
                 printf("  Plugin loader: %s\n",
-                       (plugin_loader_flags & 2u) ? "enabled" : "disabled");
+                       (plugin_loader_flags & VIRTUALUMA_PLUGIN_LOADER_ENABLED) ? "enabled" : "disabled");
                 printf("  Game changes: %s\n",
-                       (plugin_loader_flags & 4u) ? "allowed" : "blocked");
+                       (plugin_loader_flags & VIRTUALUMA_PLUGIN_LOADER_GAME_CHANGE_ALLOWED) ? "allowed" : "blocked");
                 printf("  Plugin loaded: %s\n",
-                       (plugin_loader_flags & 8u) ? "yes" : "no");
+                       (plugin_loader_flags & VIRTUALUMA_PLUGIN_LOADED) ? "yes" : "no");
             } else {
                 printf("  PLG_LDR status: not exposed\n");
             }
