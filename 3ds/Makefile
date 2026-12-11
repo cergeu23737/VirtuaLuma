@@ -1,23 +1,34 @@
 # VirtuaLuma 3DS homebrew application
 # Requires devkitPro, devkitARM, and libctru.
-# This builds development artifacts (ELF/3DSX); CIA packaging is a separate step.
+# Builds ELF and 3DSX development artifacts; CIA packaging is a separate step.
 
 .SUFFIXES:
 
-ifeq ($(strip $(DEVKITPRO)),)
-$(error "DEVKITPRO is not set. Install devkitPro and export DEVKITPRO.")
+ifeq ($(strip $(DEVKITARM)),)
+$(error "DEVKITARM is not set. Install devkitPro and export DEVKITARM.")
 endif
 
-include $(DEVKITPRO)/libctru/share/3ds_rules
+TOPDIR ?= $(CURDIR)
+include $(DEVKITARM)/3ds_rules
 
 TARGET := virtualuma
 BUILD := build
 SOURCES := source
+DATA :=
 INCLUDES :=
+GRAPHICS :=
+GFXBUILD := $(BUILD)
 
 APP_TITLE := VirtuaLuma
 APP_DESCRIPTION := Virtual 3DS diagnostics
 APP_AUTHOR := VirtuaLuma Project
 
-CFLAGS := -O2 -Wall -Wextra
-CXXFLAGS := $(CFLAGS)
+ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
+CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH)
+CFLAGS += $(INCLUDE) -D__3DS__
+CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
+ASFLAGS := -g $(ARCH)
+
+LDFLAGS = -specs=3dsx.specs -g $(ARCH)
+LIBS := -lctru -lm
+LIBDIRS := $(CTRULIB)
