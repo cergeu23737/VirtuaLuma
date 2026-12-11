@@ -2,6 +2,7 @@
 
 #include <memory>
 
+#include "core/core.h"
 #include "core/hle/ipc_helpers.h"
 #include "core/hle/result.h"
 #include "core/hle/service/plgldr/plgldr.h"
