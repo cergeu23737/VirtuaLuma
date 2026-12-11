@@ -15,6 +15,7 @@ static PrintConsole bottom_screen;
 static bool host_connected = false;
 static u32 host_protocol = 0;
 static u32 host_capabilities = 0;
+static u32 plugin_loader_flags = 0;
 
 static void draw_page(Page page) {
     consoleSelect(&top_screen);
@@ -64,11 +65,23 @@ static void draw_page(Page page) {
                    (unsigned int)((host_protocol >> 8) & 0xFF),
                    (unsigned int)(host_protocol & 0xFF));
             printf("  Capabilities: 0x%08lX\n", (unsigned long)host_capabilities);
+            if ((host_capabilities & (1u << 1)) != 0) {
+                printf("  PLG_LDR: %s\n",
+                       (plugin_loader_flags & 1u) ? "available" : "unavailable");
+                printf("  Plugin loader: %s\n",
+                       (plugin_loader_flags & 2u) ? "enabled" : "disabled");
+                printf("  Game changes: %s\n",
+                       (plugin_loader_flags & 4u) ? "allowed" : "blocked");
+                printf("  Plugin loaded: %s\n",
+                       (plugin_loader_flags & 8u) ? "yes" : "no");
+            } else {
+                printf("  PLG_LDR status: not exposed\n");
+            }
         } else {
             printf("  AzaharPlus bridge: NOT DETECTED\n");
             printf("  Host integration is not installed.\n");
         }
-        printf("\n  No privileged system access is claimed.\n\n");
+        printf("\n  Read-only diagnostics only.\n\n");
         printf("  [B] Back\n");
         break;
     case PAGE_ABOUT:
@@ -86,7 +99,8 @@ int main(int argc, char **argv) {
     (void)argc;
     (void)argv;
 
-    host_connected = R_SUCCEEDED(virtualuma_host_probe(&host_protocol, &host_capabilities));
+    host_connected = R_SUCCEEDED(
+        virtualuma_host_probe(&host_protocol, &host_capabilities, &plugin_loader_flags));
 
     gfxInitDefault();
     consoleInit(GFX_TOP, &top_screen);
