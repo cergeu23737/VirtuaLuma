@@ -1,3 +1,4 @@
+#include "virtualuma/adapter.h"
 #include "virtualuma/report.h"
 #include "virtualuma/version.h"
 
@@ -33,10 +34,12 @@ std::string escape_json(const std::string& input) {
 }
 
 virtualuma::Report make_report() {
+    virtualuma::StandaloneAdapter adapter;
+    const auto runtime = adapter.runtime_info();
     virtualuma::Report report;
     report.version = VIRTUALUMA_VERSION_STRING;
-    report.runtime = "standalone";
-    report.integration = "not-connected";
+    report.runtime = runtime.name;
+    report.integration = runtime.connected ? "connected" : "not-connected";
     report.checks = {
         {"cli.initialized", "pass", "Diagnostic command-line interface initialized."},
         {"report.schema", "pass", "The local diagnostic report model is available."},
@@ -45,6 +48,10 @@ virtualuma::Report make_report() {
         {"system_services", "not-tested",
          "No emulated system services are queried by this standalone build."}
     };
+    const auto services = adapter.inspect_services();
+    report.checks.push_back({"adapter.runtime", "pass", "Runtime adapter initialized: " + runtime.name + "."});
+    report.checks.push_back({"adapter.services", services.empty() ? "not-tested" : "pass",
+        services.empty() ? "No in-process service registry is available in standalone mode." : "Service metadata collected."});
     return report;
 }
 
@@ -72,7 +79,7 @@ bool run_self_test() {
     const auto report = make_report();
     if (report.version != VIRTUALUMA_VERSION_STRING ||
         report.runtime != "standalone" ||
-        report.checks.size() != 4) {
+        report.checks.size() != 6) {
         return false;
     }
     for (const auto& check : report.checks) {
