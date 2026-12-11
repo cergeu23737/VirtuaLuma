@@ -1,71 +1,63 @@
 # Architecture Notes
 
-**Status:** Draft — feasibility research only.
+**Status:** Draft — CIA application direction selected.
 
-## 1. Core principle
+## 1. Product model
 
-VirtuaLuma should be implemented as an emulator-native feature set, not as a physical-console firmware installer.
+VirtuaLuma's primary user-facing deliverable is a standalone 3DS homebrew application packaged as a CIA and installed into AzaharPlus. It launches from the emulated HOME Menu like an ordinary application.
 
-The emulator already owns the virtual CPU, memory, process lifecycle, storage model, input, graphics, and system-service emulation. VirtuaLuma should integrate at documented, maintainable boundaries exposed by AzaharPlus rather than assume that physical-console boot components can run unchanged.
+The project does not require the original Luma3DS archive, `boot.firm`, or CIA. VirtuaLuma is its own application and implementation.
 
-## 2. Proposed layers
+## 2. Application layers
 
-### A. Host Integration
-- Entry point and lifecycle managed by the emulator.
-- Version/capability detection.
-- Feature enable/disable controls.
-- Logging and diagnostics.
+### A. 3DS application
+- Native homebrew entry point built with devkitPro/devkitARM and libctru.
+- Application-owned menu, diagnostics, settings, and About page.
+- Clean lifecycle and exit behavior.
+- CIA packaging with original metadata, icon, and banner assets.
 
-### B. Virtual Service Compatibility
-- Inventory the services exposed by the target emulator.
-- Map homebrew requirements to existing emulator services.
-- Identify missing or incomplete behavior.
-- Add narrowly scoped compatibility implementations only where the emulator architecture permits.
+### B. In-app diagnostics
+- Query only interfaces available to an ordinary homebrew application.
+- Clearly distinguish unavailable information from failed checks.
+- Keep initial checks read-only.
+- Export or display a compact diagnostic report where supported.
 
-### C. Homebrew Compatibility Tests
-Each test record should capture:
-- Application name and version.
-- Homebrew format and documented requirements.
-- AzaharPlus version and platform.
-- Expected behavior.
-- Observed behavior and logs.
-- Whether the issue is an emulator limitation, an application issue, or an unknown cause.
+### C. Optional AzaharPlus cooperation
+A normal CIA cannot automatically access emulator internals or gain privileged system permissions. Features requiring host-side access must be implemented through a separate, documented AzaharPlus integration and exposed to the app through a deliberate interface. This is optional and must not be confused with the app's own permissions.
 
-### D. Virtual Settings and Overlay
-A separate settings/diagnostics interface may be developed after the host integration model is understood. Rosalina is a usability reference, not code to copy blindly.
+The existing `integrations/azaharplus/` adapter is an early read-only research experiment, not a working app-to-emulator bridge.
 
-## 3. Research questions
+## 3. Build pipeline
 
-These questions must be answered from the exact AzaharPlus source revision before implementation:
+1. Compile the native app with devkitPro/devkitARM and libctru.
+2. Produce ELF and 3DSX development artifacts.
+3. Generate app metadata and banner assets with project-owned artwork.
+4. Package the application as CIA with the appropriate homebrew tooling.
+5. Install and test in AzaharPlus.
+6. Keep toolchain versions and build steps reproducible.
 
-1. What is the supported extension or integration boundary?
-2. How are virtual system services registered and dispatched?
-3. How are processes created, scheduled, and terminated?
-4. How is the virtual filesystem represented and persisted?
-5. Which input and overlay APIs are available?
-6. How are emulator configuration options stored?
-7. What automated test infrastructure already exists?
+No Nintendo firmware, keys, or commercial content are bundled.
 
-## 4. Compatibility workflow
+## 4. First milestone
 
-1. Reproduce a homebrew issue on a known emulator build.
-2. Record the exact application version and environment.
-3. Identify the system interface the application expects.
-4. Check whether AzaharPlus already implements that interface.
-5. If behavior is missing, write a minimal test that demonstrates the gap.
-6. Propose an emulator-native compatibility change.
-7. Run regression tests and document the result.
+The first runnable milestone is a CIA that:
+- installs in AzaharPlus;
+- launches from HOME Menu;
+- displays a VirtuaLuma title screen;
+- offers a basic menu and diagnostics page;
+- exits cleanly.
 
-## 5. Luma3DS relationship
+This milestone demonstrates an application launch, not Luma3DS feature parity.
 
-Luma3DS includes multiple distinct components, including ARM9/ARM11 boot and firmware-loading code, kernel extensions, and system modules such as loader and Rosalina. Their responsibilities cannot be assumed to map one-to-one onto an emulator plugin.
+## 5. Feature and permission boundaries
 
-VirtuaLuma will use public documentation to understand feature behavior. Any reuse of upstream source code requires a file-by-file license review and GPL-3.0 compliance where applicable. This document does not authorize copying upstream code.
+Luma3DS includes privileged firmware and system components. A normal homebrew CIA runs with ordinary application permissions and cannot reproduce all such behavior simply by being packaged as CIA.
 
-## 6. Security and integrity boundaries
+Features will therefore be classified as:
+- **App-level:** possible within ordinary homebrew permissions.
+- **Host-assisted:** require a deliberate AzaharPlus-side implementation.
+- **Out of scope:** require modifying physical-console firmware or distributing protected system material.
 
-- Do not distribute console firmware, private keys, or copyrighted system files.
-- Do not silently modify user data or emulator state.
-- Keep diagnostics read-only by default.
-- Make experimental features explicitly opt-in.
-- Clearly label unsupported behavior and avoid claiming that an application is compatible until tested.
+## 6. Licensing and independence
+
+VirtuaLuma is an independent project. Public documentation may be used to understand behavior, but source reuse requires file-by-file license review and compliance with applicable terms. No upstream Luma3DS source is included at this stage.
