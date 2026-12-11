@@ -1,0 +1,31 @@
+name: AzaharPlus integration patch check
+
+on:
+  push:
+    paths:
+      - "integrations/azaharplus/**"
+      - ".github/workflows/azaharplus-patch-check.yml"
+  pull_request:
+    paths:
+      - "integrations/azaharplus/**"
+      - ".github/workflows/azaharplus-patch-check.yml"
+  workflow_dispatch:
+
+jobs:
+  patch-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout VirtuaLuma
+        uses: actions/checkout@v4
+
+      - name: Checkout AzaharPlus target branch
+        uses: actions/checkout@v4
+        with:
+          repository: AzaharPlus/AzaharPlus
+          ref: AzaharPlus
+          path: AzaharPlus
+
+      - name: Verify integration patch applies
+        run: |
+          git -C AzaharPlus apply --check \
+            "$GITHUB_WORKSPACE/integrations/azaharplus/patches/0001-install-virtualuma-service.patch"
