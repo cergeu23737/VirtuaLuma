@@ -1,0 +1,45 @@
+# Roadmap
+
+**Current phase:** 0 — project setup and feasibility research.
+
+## Phase 0 — Documentation
+- [x] Create project repository overview.
+- [x] Record initial architecture proposal.
+- [x] Define project scope and non-goals.
+- [ ] Add contribution and issue templates.
+- [ ] Record the exact AzaharPlus repository URL and source revision.
+
+## Phase 1 — AzaharPlus feasibility audit
+- [ ] Inspect the target emulator source tree.
+- [ ] Identify system-service dispatch and registration.
+- [ ] Identify process and filesystem abstractions.
+- [ ] Identify configuration and UI extension points.
+- [ ] Publish a source-linked feasibility report.
+
+**Exit criteria:** the team can name the exact integration points and explain which proposed features are technically feasible.
+
+## Phase 2 — Compatibility specification
+- [ ] Create a homebrew compatibility test format.
+- [ ] Build a small, reproducible test matrix.
+- [ ] Separate missing services from unrelated application failures.
+- [ ] Define the first narrowly scoped compatibility target.
+
+**Exit criteria:** one documented compatibility gap can be reproduced with a test.
+
+## Phase 3 — Minimal prototype
+- [ ] Implement one emulator-native compatibility feature.
+- [ ] Add logging and configuration.
+- [ ] Add regression tests.
+- [ ] Test on supported AzaharPlus builds.
+
+**Exit criteria:** a prototype demonstrates a measurable, repeatable improvement.
+
+## Phase 4 — Expanded features
+- [ ] Evaluate additional service adapters.
+- [ ] Design a virtual settings interface.
+- [ ] Evaluate a diagnostics overlay.
+- [ ] Publish compatibility reports for tested homebrew.
+
+## Release policy
+
+No release date or compatibility percentage is promised. A feature is considered supported only after it has reproducible tests on a named AzaharPlus version and platform.
