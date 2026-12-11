@@ -1,0 +1,107 @@
+# VirtuaLuma normal homebrew application package.
+# This profile intentionally requests only the services needed by the app UI.
+
+BasicInfo:
+  Title       : VirtuaLuma
+  ProductCode : CTR-P-VLMA
+  Logo        : Nintendo
+
+TitleInfo:
+  Category : Application
+  UniqueId : 0xFF17A
+
+Option:
+  UseOnSD          : true
+  FreeProductCode  : true
+  MediaFootPadding : false
+  EnableCrypt      : false
+  EnableCompress   : true
+
+AccessControlInfo:
+  CoreVersion        : 2
+  DescVersion        : 2
+  ReleaseKernelMajor : "02"
+  ReleaseKernelMinor : "33"
+
+  MemoryType       : Application
+  SystemMode       : 64MB
+  IdealProcessor   : 0
+  AffinityMask     : 1
+  Priority         : 16
+  MaxCpu           : 0x9E
+  HandleTableSize  : 0x200
+  DisableDebug     : false
+  EnableForceDebug : false
+  CanWriteSharedPage          : true
+  CanUsePrivilegedPriority    : false
+  CanUseNonAlphabetAndNumber  : true
+  PermitMainFunctionArgument  : true
+  CanShareDeviceMemory         : true
+  RunnableOnSleep              : false
+  SpecialMemoryArrange         : true
+
+  # Ordinary application SVCs used by libctru graphics, input and scheduling.
+  # Privileged Backdoor and ControlProcessMemory SVCs are deliberately absent.
+  SystemCallAccess:
+    ControlMemory: 1
+    QueryMemory: 2
+    ExitProcess: 3
+    CreateThread: 8
+    ExitThread: 9
+    SleepThread: 10
+    GetThreadPriority: 11
+    SetThreadPriority: 12
+    GetCurrentProcessorNumber: 17
+    CreateMutex: 19
+    ReleaseMutex: 20
+    CreateEvent: 23
+    SignalEvent: 24
+    ClearEvent: 25
+    CreateTimer: 26
+    SetTimer: 27
+    CancelTimer: 28
+    ClearTimer: 29
+    CreateMemoryBlock: 30
+    MapMemoryBlock: 31
+    UnmapMemoryBlock: 32
+    CreateAddressArbiter: 33
+    ArbitrateAddress: 34
+    CloseHandle: 35
+    WaitSynchronization1: 36
+    WaitSynchronizationN: 37
+    DuplicateHandle: 39
+    GetSystemTick: 40
+    GetHandleInfo: 41
+    GetSystemInfo: 42
+    GetProcessInfo: 43
+    GetThreadInfo: 44
+    ConnectToPort: 45
+    SendSyncRequest1: 46
+    SendSyncRequest2: 47
+    SendSyncRequest3: 48
+    SendSyncRequest4: 49
+    SendSyncRequest: 50
+    GetProcessId: 53
+    GetProcessIdOfThread: 54
+    GetThreadId: 55
+    GetResourceLimit: 56
+    GetResourceLimitLimitValues: 57
+    GetResourceLimitCurrentValues: 58
+    Break: 60
+    OutputDebugString: 61
+
+  # Only the application lifecycle, graphics, input and service-manager ports.
+  ServiceAccessControl:
+    - APT:U
+    - gsp::Gpu
+    - hid:USER
+    - srv:
+
+SystemControlInfo:
+  SaveDataSize     : 0KB
+  RemasterVersion  : 1
+  StackSize        : 0x40000
+  Dependency:
+    apt : 0x0004013000001502
+    gsp : 0x0004013000001C02
+    hid : 0x0004013000001D02
