@@ -1,6 +1,8 @@
 #include <3ds.h>
 #include <stdio.h>
 
+#include "virtualuma_host.h"
+
 typedef enum {
     PAGE_HOME = 0,
     PAGE_DIAGNOSTICS,
@@ -9,6 +11,9 @@ typedef enum {
 
 static PrintConsole top_screen;
 static PrintConsole bottom_screen;
+static bool host_connected = false;
+static u32 host_protocol = 0;
+static u32 host_capabilities = 0;
 
 static void draw_page(Page page) {
     consoleSelect(&top_screen);
@@ -51,16 +56,26 @@ static void draw_page(Page page) {
         printf("  Input:       available\n");
         printf("  Graphics:    initialized\n");
         printf("  Runtime:     3DS homebrew\n\n");
-        printf("  These are app-level checks only.\n");
-        printf("  No privileged system access is claimed.\n\n");
+        if (host_connected) {
+            printf("  AzaharPlus bridge: CONNECTED\n");
+            printf("  Protocol: %u.%u.%u\n",
+                   (host_protocol >> 16) & 0xFF,
+                   (host_protocol >> 8) & 0xFF,
+                   host_protocol & 0xFF);
+            printf("  Capabilities: 0x%08lX\n", (unsigned long)host_capabilities);
+        } else {
+            printf("  AzaharPlus bridge: NOT DETECTED\n");
+            printf("  Host integration is not installed.\n");
+        }
+        printf("\n  No privileged system access is claimed.\n\n");
         printf("  [B] Back\n");
         break;
     case PAGE_ABOUT:
         printf("  VirtuaLuma is an independent homebrew\n");
         printf("  project inspired by selected ideas from\n");
         printf("  the 3DS homebrew ecosystem.\n\n");
-        printf("  It is not Luma3DS and does not require\n");
-        printf("  Luma3DS files.\n\n");
+        printf("  The optional vlu:U bridge requires a\n");
+        printf("  compatible AzaharPlus build.\n\n");
         printf("  [B] Back\n");
         break;
     }
@@ -69,6 +84,8 @@ static void draw_page(Page page) {
 int main(int argc, char **argv) {
     (void)argc;
     (void)argv;
+
+    host_connected = R_SUCCEEDED(virtualuma_host_probe(&host_protocol, &host_capabilities));
 
     gfxInitDefault();
     consoleInit(GFX_TOP, &top_screen);
