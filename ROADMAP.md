@@ -1,52 +1,46 @@
 # Roadmap
 
-**Current phase:** 3 — minimal prototype and first in-process adapter source.
+**Current phase:** 3 — first native 3DS application shell.
 
-## Phase 0 — Documentation
-- [x] Create project repository overview.
-- [x] Record initial architecture proposal.
+## Phase 0 — Project foundation
+- [x] Create repository overview and initial architecture notes.
 - [x] Define project scope and non-goals.
-- [ ] Add contribution and issue templates.
-- [x] Record the exact AzaharPlus repository URL and source revision under review.
+- [x] Record the AzaharPlus feasibility research.
+- [x] Define diagnostic report format and schema.
 
-## Phase 1 — AzaharPlus feasibility audit
-- [x] Inspect the target emulator source tree.
-- [x] Identify system-service dispatch and registration.
-- [x] Identify process and filesystem abstractions.
-- [x] Identify configuration and UI extension points.
-- [x] Publish a source-linked feasibility report (`docs/AZAHARPLUS_AUDIT.md`).
+## Phase 1 — CIA application foundation
+- [x] Decide on an installable CIA application as the primary user-facing product.
+- [x] Add a minimal libctru application entry point.
+- [x] Add a devkitPro Makefile scaffold.
+- [ ] Verify ELF and 3DSX builds with devkitPro.
+- [ ] Add original app icon, banner, and metadata.
+- [ ] Add a reproducible CIA packaging step using bannertool and makerom.
+- [ ] Install and launch the CIA in AzaharPlus.
 
-**Exit criteria:** the team can name the exact integration points and explain which proposed features are technically feasible.
+**Exit criteria:** VirtuaLuma installs and launches from the emulated HOME Menu without requiring Luma3DS files.
 
-## Phase 2 — Compatibility specification
+## Phase 2 — First application features
+- [ ] Build a simple VirtuaLuma menu.
+- [ ] Add an in-app diagnostics page using ordinary homebrew-accessible interfaces.
+- [ ] Add an About/version page.
+- [ ] Add local preferences and clean exit behavior.
+- [ ] Add screenshots and a reproducible test checklist.
+
+**Exit criteria:** a user can launch the app, navigate its pages, view diagnostics, and exit cleanly.
+
+## Phase 3 — Compatibility research
 - [ ] Create a homebrew compatibility test format.
-- [ ] Build a small, reproducible test matrix.
-- [ ] Separate missing services from unrelated application failures.
-- [ ] Define the first narrowly scoped compatibility target.
-
-**Exit criteria:** one documented compatibility gap can be reproduced with a test.
-
-## Phase 3 — Minimal prototype
-- [x] Create a standalone C++17 diagnostic CLI scaffold.
-- [x] Add JSON report output and version/help commands.
-- [x] Add a built-in self-test and CTest registration.
-- [x] Define a read-only runtime adapter contract.
-- [x] Add a standalone adapter that explicitly reports no emulator connection.
-- [x] Add a GitHub Actions CMake build and CTest workflow.
-- [x] Define a versioned JSON diagnostic report contract, schema, and example.
-- [x] Implement the first AzaharPlus in-process adapter source using read-only named-port lookups.
-- [x] Add an optional CMake integration fragment for `citra_core`.
-- [ ] Wire adapter initialization into a verified AzaharPlus frontend lifecycle point.
-- [ ] Build and test the integrated adapter inside AzaharPlus on desktop and Android.
-
-**Exit criteria:** a prototype demonstrates a measurable, repeatable improvement.
+- [ ] Build a small reproducible test matrix.
+- [ ] Separate app-level diagnostics from emulator-side capabilities.
+- [ ] Identify which proposed features require AzaharPlus cooperation.
+- [ ] Pin the AzaharPlus revision before testing the optional host adapter.
 
 ## Phase 4 — Expanded features
-- [ ] Evaluate additional service adapters.
-- [ ] Design a virtual settings interface.
-- [ ] Evaluate a diagnostics overlay.
+- [ ] Add carefully scoped compatibility checks.
+- [ ] Evaluate optional emulator-side integration for features unavailable to ordinary apps.
+- [ ] Design a settings interface inspired by the usability of Rosalina.
 - [ ] Publish compatibility reports for tested homebrew.
 
 ## Release policy
 
-No release date or compatibility percentage is promised. A feature is considered supported only after it has reproducible tests on a named AzaharPlus version and platform.
+No release date or compatibility percentage is promised. A feature is considered supported only after it has reproducible tests on a named AzaharPlus version and platform. A normal CIA app must not be described as having privileged Luma3DS capabilities unless those capabilities are separately implemented and verified.
