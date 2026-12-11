@@ -1,8 +1,5 @@
 #include "virtualuma_host.h"
-
-#define VIRTUALUMA_SERVICE_NAME "vlu:U"
-#define VIRTUALUMA_BRIDGE_MAGIC 0x564C554D
-#define VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS (1u << 1)
+#include "virtualuma/protocol.h"
 
 static Result send_command(Handle service, u32 command_id, u32* response) {
     u32* command_buffer = getThreadCommandBuffer();
@@ -52,7 +49,7 @@ Result virtualuma_host_probe(u32* protocol_version, u32* capabilities,
     u32 magic = 0;
 
     u32* command_buffer = getThreadCommandBuffer();
-    command_buffer[0] = IPC_MakeHeader(0x0001, 0, 0);
+    command_buffer[0] = IPC_MakeHeader(VIRTUALUMA_CMD_GET_PROTOCOL_VERSION, 0, 0);
     result = svcSendSyncRequest(service);
     if (R_SUCCEEDED(result)) {
         result = (Result)command_buffer[1];
@@ -62,17 +59,17 @@ Result virtualuma_host_probe(u32* protocol_version, u32* capabilities,
     }
 
     if (R_SUCCEEDED(result)) {
-        result = send_command(service, 0x0002, capabilities);
+        result = send_command(service, VIRTUALUMA_CMD_GET_CAPABILITIES, capabilities);
     }
     if (R_SUCCEEDED(result)) {
-        result = send_command(service, 0x0003, &magic);
+        result = send_command(service, VIRTUALUMA_CMD_PING, &magic);
     }
     if (R_SUCCEEDED(result) && magic != VIRTUALUMA_BRIDGE_MAGIC) {
         result = (Result)-1;
     }
     if (R_SUCCEEDED(result) &&
         (*capabilities & VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS) != 0) {
-        result = send_command(service, 0x0004, plugin_loader_flags);
+        result = send_command(service, VIRTUALUMA_CMD_GET_PLUGIN_STATUS, plugin_loader_flags);
     }
 
     if (R_SUCCEEDED(result)) {
