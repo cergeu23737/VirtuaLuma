@@ -17,7 +17,7 @@ VirtuaLuma is an independent project inspired by selected Luma3DS capabilities a
 
 ## Get the latest build
 
-Open the [successful CI run](https://github.com/cergeu23737/VirtuaLuma/actions/runs/48860981635) and download the `virtualuma-3ds-homebrew` artifact. It contains the CIA installer and development files. GitHub Actions artifacts expire after their retention period.
+Open the [successful CI run](https://github.com/cergeu23737/VirtuaLuma/actions/runs/48861384924) and download the `virtualuma-3ds-homebrew` artifact. It contains the CIA installer and development files. GitHub Actions artifacts expire after their retention period.
 
 **Important:** the CIA is a normal homebrew application, not a custom firmware installer. Its RSF requests a narrow set of ordinary application services and deliberately excludes privileged Backdoor and ControlProcessMemory SVCs. Packaging code as CIA does not grant Luma3DS-level privileges.
 
