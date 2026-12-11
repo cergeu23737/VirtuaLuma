@@ -16,7 +16,7 @@ This is the first app-to-emulator communication path. It is not a public AzaharP
 | Ping | 0x0003 | Result + `VLUM` magic |
 | GetPluginLoaderStatus | 0x0004 | Result + plugin-loader status flags |
 
-Capability bit 0 means the bridge handshake is available. Capability bit 1 means the host can report AzaharPlus' existing PLG_LDR state. Plugin-loader status bits: bit 0 available, bit 1 enabled, bit 2 game changes allowed, bit 3 a plugin is currently loaded. These are read-only status values; VirtuaLuma does not change plugin-loader settings.
+Capability bit 0 means the bridge handshake is available. Bit 1 means PLG_LDR status is exposed. Bit 2 reports the existing LayeredFS implementation, and bit 3 reports the existing cheat engine. These last two bits mean the subsystem is compiled into the host; they do not mean a particular game's mods or cheats are active. Plugin-loader status bits: bit 0 available, bit 1 enabled, bit 2 game changes allowed, bit 3 a plugin is currently loaded. These are read-only status values; VirtuaLuma does not change plugin-loader settings.
 
 ## Install into AzaharPlus
 
