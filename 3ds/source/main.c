@@ -66,6 +66,10 @@ static void draw_page(Page page) {
                    (unsigned int)((host_protocol >> 8) & 0xFF),
                    (unsigned int)(host_protocol & 0xFF));
             printf("  Capabilities: 0x%08lX\n", (unsigned long)host_capabilities);
+            printf("  LayeredFS: %s\n",
+                   (host_capabilities & VIRTUALUMA_CAP_LAYEREDFS) ? "available" : "unavailable");
+            printf("  Cheat engine: %s\n",
+                   (host_capabilities & VIRTUALUMA_CAP_CHEAT_ENGINE) ? "available" : "unavailable");
             if ((host_capabilities & VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS) != 0) {
                 printf("  PLG_LDR: %s\n",
                        (plugin_loader_flags & VIRTUALUMA_PLUGIN_LOADER_AVAILABLE) ? "available" : "unavailable");
