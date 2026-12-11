@@ -1,63 +1,56 @@
 # Architecture Notes
 
-**Status:** Draft — CIA application direction selected.
+**Status:** CIA-first application with an experimental AzaharPlus host bridge.
 
 ## 1. Product model
 
-VirtuaLuma's primary user-facing deliverable is a standalone 3DS homebrew application packaged as a CIA and installed into AzaharPlus. It launches from the emulated HOME Menu like an ordinary application.
+VirtuaLuma's user-facing deliverable is a standalone 3DS homebrew application packaged as a CIA and installed in AzaharPlus. The CIA is a convenient installable front end; it is not itself Luma3DS firmware.
 
-The project does not require the original Luma3DS archive, `boot.firm`, or CIA. VirtuaLuma is its own application and implementation.
+VirtuaLuma is an independent implementation. It does not require or bundle the original Luma3DS archive, `boot.firm`, firmware, keys, or commercial content.
 
 ## 2. Application layers
 
 ### A. 3DS application
 - Native homebrew entry point built with devkitPro/devkitARM and libctru.
-- Application-owned menu, diagnostics, settings, and About page.
-- Clean lifecycle and exit behavior.
+- Application-owned menu, diagnostics, and About page.
+- A guest-side IPC client that looks for the optional `vlu:U` service.
 - CIA packaging with original metadata, icon, and banner assets.
 
-### B. In-app diagnostics
-- Query only interfaces available to an ordinary homebrew application.
-- Clearly distinguish unavailable information from failed checks.
-- Keep initial checks read-only.
-- Export or display a compact diagnostic report where supported.
+### B. AzaharPlus host integration
+- A small HLE service named `vlu:U`, registered after AzaharPlus initializes its emulated service manager.
+- Protocol version, capability, and ping commands.
+- Read-only reporting of the existing PLG_LDR plugin-loader state.
+- A source patch and CMake integration instructions under `integrations/azaharplus/`.
 
-### C. Optional AzaharPlus cooperation
-A normal CIA cannot automatically access emulator internals or gain privileged system permissions. Features requiring host-side access must be implemented through a separate, documented AzaharPlus integration and exposed to the app through a deliberate interface. This is optional and must not be confused with the app's own permissions.
+The bridge is an experimental integration, not a stable public AzaharPlus plugin API. It must be compiled into a compatible AzaharPlus build. A standalone CIA cannot inspect emulator internals by itself.
 
-The existing `integrations/azaharplus/` adapter is an early read-only research experiment, not a working app-to-emulator bridge.
+### C. Diagnostics and permissions
+- Guest-side checks must distinguish “host bridge not installed” from an IPC failure.
+- Host-side reports must be read-only unless a future command is explicitly reviewed and documented.
+- Do not claim a feature is available merely because its command exists; verify the underlying AzaharPlus capability.
 
 ## 3. Build pipeline
 
 1. Compile the native app with devkitPro/devkitARM and libctru.
 2. Produce ELF and 3DSX development artifacts.
-3. Generate app metadata and banner assets with project-owned artwork.
-4. Package the application as CIA with the appropriate homebrew tooling.
-5. Install and test in AzaharPlus.
-6. Keep toolchain versions and build steps reproducible.
+3. Generate project-owned app metadata and banner assets.
+4. Package the application as CIA.
+5. Compile the optional AzaharPlus integration against the exact target revision.
+6. Install and test the CIA in a matching AzaharPlus build.
 
-No Nintendo firmware, keys, or commercial content are bundled.
+## 4. Current milestone
 
-## 4. First milestone
-
-The first runnable milestone is a CIA that:
-- installs in AzaharPlus;
-- launches from HOME Menu;
-- displays a VirtuaLuma title screen;
-- offers a basic menu and diagnostics page;
-- exits cleanly.
-
-This milestone demonstrates an application launch, not Luma3DS feature parity.
+The guest-to-host IPC handshake and PLG_LDR status query are implemented in source. The 3DS app/packaging pipeline has passed CI after the initial bridge changes. The host C++ integration has not yet been compiled against AzaharPlus, and the CIA has not yet been runtime-tested with the host patch.
 
 ## 5. Feature and permission boundaries
 
-Luma3DS includes privileged firmware and system components. A normal homebrew CIA runs with ordinary application permissions and cannot reproduce all such behavior simply by being packaged as CIA.
+Luma3DS includes bare-metal bootloader, kernel extension, and system-module components. These cannot be loaded directly as an ordinary CIA. Selected user-facing outcomes must instead be implemented natively in AzaharPlus, using its existing subsystems where possible.
 
-Features will therefore be classified as:
+Features are classified as:
 - **App-level:** possible within ordinary homebrew permissions.
-- **Host-assisted:** require a deliberate AzaharPlus-side implementation.
-- **Out of scope:** require modifying physical-console firmware or distributing protected system material.
+- **Host-assisted:** require a deliberate AzaharPlus-side implementation and a guest-visible interface.
+- **Not directly portable:** depend on physical-console boot or kernel behavior and require a separate emulator-native design.
 
 ## 6. Licensing and independence
 
-VirtuaLuma is an independent project. Public documentation may be used to understand behavior, but source reuse requires file-by-file license review and compliance with applicable terms. No upstream Luma3DS source is included at this stage.
+VirtuaLuma is independent. Public documentation may be used to understand behavior, but source reuse requires file-by-file license review and compliance with applicable terms. No upstream Luma3DS source is included at this stage.
