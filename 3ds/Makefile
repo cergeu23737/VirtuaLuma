@@ -16,7 +16,7 @@ TARGET      := virtualuma
 BUILD       := build
 SOURCES     := source
 DATA        :=
-INCLUDES    :=
+INCLUDES    := ../include
 GRAPHICS    :=
 GFXBUILD    := $(BUILD)
 
