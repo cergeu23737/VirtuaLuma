@@ -4,7 +4,7 @@
 
 VirtuaLuma is an experimental project investigating how selected Luma3DS capabilities and homebrew compatibility features could be implemented natively for the **AzaharPlus** emulator environment.
 
-> **Project status: 0.0.1-alpha.** A standalone, read-only diagnostic CLI prototype is now present. It is not yet connected to AzaharPlus and does not implement Luma3DS or system-service compatibility.
+> **Project status: 0.0.1-alpha.** The standalone diagnostic CLI and a first read-only AzaharPlus adapter source are present. The bridge has not yet been wired into the emulator lifecycle or compiled as part of an AzaharPlus build.
 
 ## Why VirtuaLuma?
 
@@ -33,19 +33,21 @@ That means the original Luma3DS `boot.firm` cannot simply be installed as an ord
 | Component | Responsibility | Status |
 |---|---|---|
 | Compatibility Core | Host-side layer for selected virtual system interfaces | Prototype scaffold |
-| Service Adapters | Map documented system services to emulator capabilities | Research |
+| Service Adapters | Map documented system services to emulator capabilities | First read-only bridge source |
 | Homebrew Compatibility | Diagnose and address missing interfaces used by homebrew | Planned |
 | Virtual Settings | Persistent VirtuaLuma configuration | Planned |
 | Virtual Overlay | Optional diagnostics and settings UI inspired by Rosalina | Research |
 | Test Suite | Reproducible compatibility tests and reports | Initial self-test |
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial design, [docs/ADAPTER_API.md](docs/ADAPTER_API.md) for the runtime boundary, [docs/REPORT_FORMAT.md](docs/REPORT_FORMAT.md) for the JSON report contract, and [ROADMAP.md](ROADMAP.md) for milestones.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/ADAPTER_API.md](docs/ADAPTER_API.md), [docs/REPORT_FORMAT.md](docs/REPORT_FORMAT.md), [docs/AZAHARPLUS_AUDIT.md](docs/AZAHARPLUS_AUDIT.md), and [docs/AZAHARPLUS_INTEGRATION.md](docs/AZAHARPLUS_INTEGRATION.md).
 
 ## Current limitations
 
-VirtuaLuma 0.0.1-alpha currently runs as a standalone command-line program. It can print its version, emit a JSON diagnostic report, and run a built-in self-test. The report deliberately marks AzaharPlus connectivity and service checks as `not-tested`: this prototype does not attach to or modify an emulator process.
+The standalone VirtuaLuma target can print its version, emit a JSON diagnostic report, and run a built-in self-test. The new AzaharPlus adapter source is intended to be compiled into `citra_core`; it uses the live `Core::System` and read-only named-port lookups through `ServiceManager::GetServicePort`. It does not connect to services or send IPC.
 
-The source audit is documented in [docs/AZAHARPLUS_AUDIT.md](docs/AZAHARPLUS_AUDIT.md). The read-only adapter contract and standalone implementation are now part of the codebase; the AzaharPlus in-process bridge is still future work. The inspected integration points are internal AzaharPlus implementation boundaries, not a stable public plugin API. No compatibility percentage or supported application list is claimed.
+The bridge is **not yet called by an AzaharPlus frontend**, and its integration source has not yet been compiled against a complete AzaharPlus checkout. The next step is to select a safe lifecycle call site, wire the adapter into a developer-only diagnostic output, and build the emulator. The adapter checks only a small allowlist of service names; it does not claim to enumerate the private service registry.
+
+The inspected integration points are internal AzaharPlus implementation boundaries, not a stable public plugin API. No compatibility percentage or supported application list is claimed.
 
 ## Upstream project and licensing
 
