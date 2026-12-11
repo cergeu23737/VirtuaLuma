@@ -12,7 +12,7 @@
 - Reproducible CI build of ELF, 3DSX, SMDH, BNR, and CIA.
 - Pinned makerom and bannertool downloads with SHA-256 verification.
 
-The successful CIA build is available from the [GitHub Actions run](https://github.com/cergeu23737/VirtuaLuma/actions/runs/48860981635) as the `virtualuma-3ds-homebrew` artifact.
+The successful CIA build is available from the [GitHub Actions run](https://github.com/cergeu23737/VirtuaLuma/actions/runs/48861384924) as the `virtualuma-3ds-homebrew` artifact.
 
 ## Capability boundary
 
