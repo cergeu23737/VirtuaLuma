@@ -28,5 +28,7 @@ jobs:
       - name: Apply integration patch with project helper
         run: sh integrations/azaharplus/apply_patch.sh AzaharPlus
 
-      - name: Verify the expected host hook was added
-        run: grep -q "VirtuaLuma::Install(\\*this)" AzaharPlus/src/core/core.cpp
+      - name: Verify the expected host hooks were added
+        run: |
+          grep -Fq "VirtuaLuma::Install(*this)" AzaharPlus/src/core/core.cpp
+          grep -Fq "VIRTUALUMA_SOURCE_DIR" AzaharPlus/src/core/CMakeLists.txt
