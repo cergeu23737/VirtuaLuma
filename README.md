@@ -1,38 +1,37 @@
 # VirtuaLuma
 
-**An installable homebrew application for virtual Nintendo 3DS environments.**
+**An installable homebrew application with an optional AzaharPlus-native host bridge.**
 
-VirtuaLuma is an independent project inspired by selected Luma3DS capabilities and usability. The chosen delivery format is a **CIA application installed in AzaharPlus**, launched from the emulated HOME Menu. It does not require the original Luma3DS archive, `boot.firm`, or CIA.
+VirtuaLuma is an independent project inspired by selected Luma3DS capabilities and usability. Its user interface is a **CIA application installed in AzaharPlus**. A compatible AzaharPlus build can expose a small HLE service to the CIA through the emulated 3DS service manager.
 
-> **Project status: 0.0.1-alpha.** The native 3DS app now builds reproducibly in CI, and CI successfully packages a CIA. The CIA has not yet been installed and launch-tested in AzaharPlus.
+> **Project status: 0.0.1-alpha.** The standalone CIA packaging pipeline has succeeded previously. A first guest-to-host IPC handshake is now implemented in source, but the new host integration has not yet been compiled against AzaharPlus or runtime-tested.
 
-## First prototype
+## Current implementation
 
 - Native 3DS homebrew app built with devkitPro/devkitARM and libctru.
 - Dual-screen interface with Main Menu, Diagnostics, and About pages.
-- Controls: **A** opens Diagnostics, **X** opens About, **B** returns, **START** exits.
-- Original generated icon, banner artwork, and short banner chime.
-- CI builds `.cia`, `.3dsx`, `.elf`, `.smdh`, and `.bnr`.
-- The CIA packaging workflow uses pinned makerom and bannertool downloads with SHA-256 verification.
+- Diagnostics attempts to contact the optional AzaharPlus bridge and displays its protocol version/capability flags when available.
+- Host-side HLE service named `vlu:U`, with version, capabilities, and ping commands.
+- Guest-side client obtains `vlu:U` through `srv:` and performs a read-only handshake.
+- CIA profile allows only the ordinary services needed for the UI and optional bridge; no privileged firmware/kernel SVCs are requested.
+- CI builds `.cia`, `.3dsx`, `.elf`, `.smdh`, and `.bnr` using pinned packaging tools.
 
 ## Get the latest build
 
-Open the [successful CI run](https://github.com/cergeu23737/VirtuaLuma/actions/runs/48861384924) and download the `virtualuma-3ds-homebrew` artifact. It contains the CIA installer and development files. GitHub Actions artifacts expire after their retention period.
+Open the [GitHub Actions runs](https://github.com/cergeu23737/VirtuaLuma/actions) and download the `virtualuma-3ds-homebrew` artifact from the latest successful run. Artifacts expire after their retention period.
 
-**Important:** the CIA is a normal homebrew application, not a custom firmware installer. Its RSF requests a narrow set of ordinary application services and deliberately excludes privileged Backdoor and ControlProcessMemory SVCs. Packaging code as CIA does not grant Luma3DS-level privileges.
+**Important:** the CIA is an installable application package, not a custom firmware installer. The host bridge requires a compatible AzaharPlus build with the integration patch applied. Without it, the app should report that the bridge was not detected.
 
 ## Project architecture
 
-VirtuaLuma is its own implementation, not a repackaged Luma3DS binary. A normal CIA runs with ordinary application permissions. Any feature that needs emulator-internal access must be implemented separately through a documented AzaharPlus integration.
-
-The optional read-only AzaharPlus adapter under `integrations/azaharplus/` remains a research experiment; it is not required to build or launch the CIA.
+VirtuaLuma is its own implementation, not a repackaged Luma3DS binary. The original Luma3DS bare-metal bootloader, kernel extension, and system modules are not directly executable as an ordinary CIA. Instead, selected compatible ideas must be implemented natively inside AzaharPlus and exposed through a documented IPC interface.
 
 See:
 - [CIA application plan](docs/CIA_APPLICATION_PLAN.md)
 - [3DS build guide](docs/BUILDING_3DS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [AzaharPlus feasibility audit](docs/AZAHARPLUS_AUDIT.md)
-- [AzaharPlus integration notes](docs/AZAHARPLUS_INTEGRATION.md)
+- [AzaharPlus integration and guest bridge](docs/AZAHARPLUS_INTEGRATION.md)
 - [Roadmap](ROADMAP.md)
 
 ## Non-goals
