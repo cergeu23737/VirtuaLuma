@@ -1,15 +1,13 @@
 # VirtuaLuma 3DS homebrew application
-# Requires devkitPro, devkitARM, and libctru.
-# Builds ELF and 3DSX development artifacts; CIA packaging is a separate step.
+# Requires devkitPro with devkitARM and libctru installed.
 
 .SUFFIXES:
 
-ifeq ($(strip $(DEVKITARM)),)
-$(error "DEVKITARM is not set. Install devkitPro and export DEVKITARM.")
+ifeq ($(strip $(DEVKITPRO)),)
+$(error "Please set DEVKITPRO in your environment. See https://devkitpro.org/")
 endif
 
-TOPDIR ?= $(CURDIR)
-include $(DEVKITARM)/3ds_rules
+include $(DEVKITPRO)/devkitARM/3ds_rules
 
 TARGET := virtualuma
 BUILD := build
@@ -32,3 +30,5 @@ ASFLAGS := -g $(ARCH)
 LDFLAGS = -specs=3dsx.specs -g $(ARCH)
 LIBS := -lctru -lm
 LIBDIRS := $(CTRULIB)
+
+include $(DEVKITPRO)/devkitARM/3ds_rules
