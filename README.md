@@ -39,7 +39,7 @@ That means the original Luma3DS `boot.firm` cannot simply be installed as an ord
 | Virtual Overlay | Optional diagnostics and settings UI inspired by Rosalina | Research |
 | Test Suite | Reproducible compatibility tests and reports | Initial self-test |
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial design, [docs/ADAPTER_API.md](docs/ADAPTER_API.md) for the runtime boundary, and [ROADMAP.md](ROADMAP.md) for milestones.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial design, [docs/ADAPTER_API.md](docs/ADAPTER_API.md) for the runtime boundary, [docs/REPORT_FORMAT.md](docs/REPORT_FORMAT.md) for the JSON report contract, and [ROADMAP.md](ROADMAP.md) for milestones.
 
 ## Current limitations
 
