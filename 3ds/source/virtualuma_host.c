@@ -25,7 +25,7 @@ static Result send_command(Handle service, u32 command_id, u32* response) {
 
 Result virtualuma_host_probe(u32* protocol_version, u32* capabilities) {
     if (protocol_version == NULL || capabilities == NULL) {
-        return MAKERESULT(RL_PERMANENT, RS_INVALIDARG, 0, RD_INVALID_POINTER);
+        return (Result)-1;
     }
 
     Result result = srvInit();
@@ -62,7 +62,7 @@ Result virtualuma_host_probe(u32* protocol_version, u32* capabilities) {
         result = send_command(service, 0x0003, &magic);
     }
     if (R_SUCCEEDED(result) && magic != VIRTUALUMA_BRIDGE_MAGIC) {
-        result = MAKERESULT(RL_PERMANENT, RS_INVALIDSTATE, 0, RD_INVALID_RESULT);
+        result = (Result)-1;
     }
 
     if (R_SUCCEEDED(result)) {
