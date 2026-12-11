@@ -32,6 +32,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Build 3DS application
         run: make --directory=3ds
+      - name: Inspect CIA packaging tools
+        run: |
+          for tool in makerom bannertool cxitool smdhtool; do
+            if command -v "$tool" >/dev/null 2>&1; then
+              echo "$tool: $(command -v "$tool")"
+            else
+              echo "$tool: not installed"
+            fi
+          done
       - name: Verify build outputs
         run: |
           test -s 3ds/virtualuma.3dsx
