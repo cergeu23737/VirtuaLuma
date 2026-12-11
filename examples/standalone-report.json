@@ -1,0 +1,38 @@
+{
+  "project": "VirtuaLuma",
+  "version": "0.0.1",
+  "runtime": "standalone",
+  "integration": "not-connected",
+  "checks": [
+    {
+      "id": "cli.initialized",
+      "status": "pass",
+      "details": "Diagnostic command-line interface initialized."
+    },
+    {
+      "id": "report.schema",
+      "status": "pass",
+      "details": "The local diagnostic report model is available."
+    },
+    {
+      "id": "azaharplus.connection",
+      "status": "not-tested",
+      "details": "This build is not linked to or running inside AzaharPlus."
+    },
+    {
+      "id": "system_services",
+      "status": "not-tested",
+      "details": "No emulated system services are queried by this standalone build."
+    },
+    {
+      "id": "adapter.runtime",
+      "status": "pass",
+      "details": "Runtime adapter initialized: standalone."
+    },
+    {
+      "id": "adapter.services",
+      "status": "not-tested",
+      "details": "No in-process service registry is available in standalone mode."
+    }
+  ]
+}
