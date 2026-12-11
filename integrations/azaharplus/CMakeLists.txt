@@ -16,6 +16,8 @@ target_sources(citra_core PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/virtualuma_service.cpp
 )
 
+target_compile_definitions(citra_core PRIVATE VIRTUALUMA_ENABLED=1)
+
 target_include_directories(citra_core PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}
     ${CMAKE_CURRENT_LIST_DIR}/../../include
