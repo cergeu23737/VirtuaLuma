@@ -23,6 +23,14 @@ GFXBUILD    := $(BUILD)
 APP_TITLE       := VirtuaLuma
 APP_DESCRIPTION := Virtual 3DS diagnostics
 APP_AUTHOR      := VirtuaLuma Project
+ICON            := meta/icon.png
+
+MAKEROM         ?= makerom
+BANNERTOOL      ?= bannertool
+RSF             := virtualuma.rsf
+BANNER_IMAGE    := meta/banner.png
+BANNER_AUDIO    := meta/banner.wav
+BANNER_FILE     := virtualuma.bnr
 
 #---------------------------------------------------------------------------------
 # ARM11 user-mode build settings
@@ -95,7 +103,7 @@ ifeq ($(strip $(NO_SMDH)),)
 export _3DSXFLAGS += --smdh=$(CURDIR)/$(TARGET).smdh
 endif
 
-.PHONY: all clean
+.PHONY: all clean cia
 all: $(BUILD) $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
@@ -114,7 +122,15 @@ endif
 
 clean:
 	@echo clean ...
-	@rm -fr $(BUILD) $(TARGET).3dsx $(OUTPUT).smdh $(TARGET).elf $(GFXBUILD)
+	@rm -fr $(BUILD) $(TARGET).3dsx $(OUTPUT).smdh $(TARGET).elf $(GFXBUILD) $(TARGET).cia $(BANNER_FILE)
+
+# Build a normal, unencrypted homebrew CIA. This does not grant privileged
+# firmware access; permissions are defined narrowly in virtualuma.rsf.
+cia: all $(BANNER_FILE)
+	$(MAKEROM) -f cia -o $(TARGET).cia -rsf $(RSF) -target t -exefslogo -elf $(TARGET).elf -icon $(TARGET).smdh -banner $(BANNER_FILE)
+
+$(BANNER_FILE): $(BANNER_IMAGE) $(BANNER_AUDIO)
+	$(BANNERTOOL) makebanner -i $(BANNER_IMAGE) -a $(BANNER_AUDIO) -o $@
 
 $(GFXBUILD)/%.t3x $(BUILD)/%.h: %.t3s
 	@tex3ds -i $< -H $(BUILD)/$*.h -d $(DEPSDIR)/$*.d -o $(GFXBUILD)/$*.t3x
