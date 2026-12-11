@@ -20,3 +20,8 @@ Testing/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated CIA metadata assets
+3ds/meta/icon.png
+3ds/meta/banner.png
+3ds/meta/banner.wav
