@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cergeu23737/VirtuaLuma/blob/main/schemas/diagnostic-report.schema.json",
+  "title": "VirtuaLuma Diagnostic Report",
+  "description": "Machine-readable, read-only diagnostics emitted by VirtuaLuma.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "version", "runtime", "integration", "checks"],
+  "properties": {
+    "project": {
+      "const": "VirtuaLuma"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integration": {
+      "type": "string",
+      "enum": ["connected", "not-connected"]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "details"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pass", "fail", "not-tested"]
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
