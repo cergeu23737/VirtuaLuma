@@ -1,4 +1,5 @@
 #include "virtualuma_service.h"
+#include "virtualuma/protocol.h"
 
 #include <memory>
 
@@ -15,21 +16,10 @@ SERVICE_CONSTRUCT_IMPL(VirtuaLuma::VirtuaLumaService)
 namespace VirtuaLuma {
 namespace {
 
-constexpr u32 ProtocolMajor = 1;
-constexpr u32 ProtocolMinor = 0;
-constexpr u32 ProtocolPatch = 0;
-constexpr u32 CapabilityBridgeHandshake = 1u << 0;
-constexpr u32 CapabilityPluginLoaderStatus = 1u << 1;
-constexpr u32 PluginLoaderAvailable = 1u << 0;
-constexpr u32 PluginLoaderEnabled = 1u << 1;
-constexpr u32 PluginLoaderAllowsGameChange = 1u << 2;
-constexpr u32 PluginLoaded = 1u << 3;
-constexpr u32 BridgeMagic = 0x564C554D; // "VLUM"
-
 } // namespace
 
 VirtuaLumaService::VirtuaLumaService(Core::System& system_)
-    : ServiceFramework{"vlu:U", 4}, system(system_) {
+    : ServiceFramework{VIRTUALUMA_SERVICE_NAME, 4}, system(system_) {
     static const FunctionInfo functions[] = {
         {0x0001, &VirtuaLumaService::GetProtocolVersion, "GetProtocolVersion"},
         {0x0002, &VirtuaLumaService::GetCapabilities, "GetCapabilities"},
@@ -40,47 +30,47 @@ VirtuaLumaService::VirtuaLumaService(Core::System& system_)
 }
 
 void VirtuaLumaService::GetProtocolVersion(Kernel::HLERequestContext& ctx) {
-    IPC::RequestBuilder rb(ctx, 0x0001, 4, 0);
+    IPC::RequestBuilder rb(ctx, VIRTUALUMA_CMD_GET_PROTOCOL_VERSION, 4, 0);
     rb.Push(ResultSuccess);
-    rb.Push(ProtocolMajor);
-    rb.Push(ProtocolMinor);
-    rb.Push(ProtocolPatch);
+    rb.Push(VIRTUALUMA_PROTOCOL_MAJOR);
+    rb.Push(VIRTUALUMA_PROTOCOL_MINOR);
+    rb.Push(VIRTUALUMA_PROTOCOL_PATCH);
 }
 
 void VirtuaLumaService::GetCapabilities(Kernel::HLERequestContext& ctx) {
-    u32 capabilities = CapabilityBridgeHandshake;
+    u32 capabilities = VIRTUALUMA_CAP_BRIDGE_HANDSHAKE;
     if (::Service::PLGLDR::GetService(system)) {
-        capabilities |= CapabilityPluginLoaderStatus;
+        capabilities |= VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS;
     }
 
-    IPC::RequestBuilder rb(ctx, 0x0002, 2, 0);
+    IPC::RequestBuilder rb(ctx, VIRTUALUMA_CMD_GET_CAPABILITIES, 2, 0);
     rb.Push(ResultSuccess);
     rb.Push(capabilities);
 }
 
 void VirtuaLumaService::Ping(Kernel::HLERequestContext& ctx) {
-    IPC::RequestBuilder rb(ctx, 0x0003, 2, 0);
+    IPC::RequestBuilder rb(ctx, VIRTUALUMA_CMD_PING, 2, 0);
     rb.Push(ResultSuccess);
-    rb.Push(BridgeMagic);
+    rb.Push(VIRTUALUMA_BRIDGE_MAGIC);
 }
 
 void VirtuaLumaService::GetPluginLoaderStatus(Kernel::HLERequestContext& ctx) {
     u32 flags = 0;
     const auto plugin_loader = ::Service::PLGLDR::GetService(system);
     if (plugin_loader) {
-        flags |= PluginLoaderAvailable;
+        flags |= VIRTUALUMA_PLUGIN_LOADER_AVAILABLE;
         if (plugin_loader->GetEnabled()) {
-            flags |= PluginLoaderEnabled;
+            flags |= VIRTUALUMA_PLUGIN_LOADER_ENABLED;
         }
         if (plugin_loader->GetAllowGameChangeState()) {
-            flags |= PluginLoaderAllowsGameChange;
+            flags |= VIRTUALUMA_PLUGIN_LOADER_GAME_CHANGE_ALLOWED;
         }
         if (plugin_loader->GetPluginLoaderContext().plugin_loaded) {
-            flags |= PluginLoaded;
+            flags |= VIRTUALUMA_PLUGIN_LOADED;
         }
     }
 
-    IPC::RequestBuilder rb(ctx, 0x0004, 2, 0);
+    IPC::RequestBuilder rb(ctx, VIRTUALUMA_CMD_GET_PLUGIN_STATUS, 2, 0);
     rb.Push(ResultSuccess);
     rb.Push(flags);
 }
