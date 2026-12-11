@@ -57,11 +57,13 @@ VirtuaLuma must distinguish:
 
 A failed homebrew application should not automatically be classified as needing a jailbreak. The missing behavior may instead be a service implementation, an LLE module, a system-file dependency, an application bug, or an unrelated emulator limitation.
 
-## 5. Proposed first implementation target
+## 5. First implementation milestone
 
 Do not begin by attempting to reproduce a full custom firmware boot chain.
 
-The safer and more maintainable first milestone is a **read-only compatibility diagnostics module** that can report:
+The first milestone is now implemented in source: the optional `vlu:U` guest/host IPC bridge reports protocol capabilities and the existing PLG_LDR state. The standalone CIA queries it through the normal emulated service manager. This remains an integration prototype until the host C++ build and runtime tests pass.
+
+The initial read-only compatibility diagnostics module reports:
 - emulator version/build;
 - detected virtual system capabilities;
 - relevant service availability where observable;
