@@ -1,0 +1,48 @@
+name: AzaharPlus host integration build
+
+on:
+  push:
+    paths:
+      - "integrations/azaharplus/**"
+      - "include/virtualuma/**"
+      - ".github/workflows/azaharplus-host-build.yml"
+  pull_request:
+    paths:
+      - "integrations/azaharplus/**"
+      - "include/virtualuma/**"
+      - ".github/workflows/azaharplus-host-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build-host-integration:
+    runs-on: ubuntu-latest
+    container:
+      image: opensauce04/azahar-build-environment:latest
+      options: -u 1001
+    steps:
+      - name: Checkout VirtuaLuma
+        uses: actions/checkout@v4
+
+      - name: Checkout AzaharPlus with submodules
+        uses: actions/checkout@v4
+        with:
+          repository: AzaharPlus/AzaharPlus
+          ref: AzaharPlus
+          submodules: recursive
+          path: AzaharPlus
+
+      - name: Apply VirtuaLuma host integration
+        run: sh integrations/azaharplus/apply_patch.sh AzaharPlus
+
+      - name: Configure AzaharPlus with VirtuaLuma
+        run: |
+          cmake -S AzaharPlus -B AzaharPlus/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCITRA_USE_PRECOMPILED_HEADERS=OFF \
+            -DENABLE_QT_TRANSLATION=ON \
+            -DENABLE_ROOM_STANDALONE=OFF \
+            -DUSE_DISCORD_PRESENCE=ON \
+            -DVIRTUALUMA_SOURCE_DIR="$GITHUB_WORKSPACE"
+
+      - name: Compile citra_core with VirtuaLuma
+        run: cmake --build AzaharPlus/build --target citra_core --parallel 2
