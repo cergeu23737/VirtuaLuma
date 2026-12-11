@@ -92,11 +92,11 @@ AccessControlInfo:
 
   # srv: is needed to obtain a handle to the optional vlu:U service.
   ServiceAccessControl:
-    - APT:U
-    - gsp::Gpu
-    - hid:USER
-    - srv:
-    - vlu:U
+    - "APT:U"
+    - "gsp::Gpu"
+    - "hid:USER"
+    - "srv:"
+    - "vlu:U"
 
 SystemControlInfo:
   SaveDataSize     : 0KB
