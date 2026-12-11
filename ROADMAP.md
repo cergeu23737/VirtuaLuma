@@ -33,6 +33,7 @@
 - [x] Define a read-only runtime adapter contract (`include/virtualuma/adapter.h`).
 - [x] Add a standalone adapter that explicitly reports no emulator connection.
 - [x] Add a GitHub Actions CMake build and CTest workflow.
+- [x] Define a versioned JSON diagnostic report contract, schema, and example.
 - [ ] Implement the in-process AzaharPlus bridge against a verified source revision.
 - [ ] Test inside supported AzaharPlus builds.
 
