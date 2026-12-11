@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current phase:** 3 — first CIA application prototype.
+**Current phase:** 3 — guest-to-host bridge prototype.
 
 ## Phase 0 — Project foundation
 - [x] Create repository overview and initial architecture notes.
@@ -20,29 +20,33 @@
 - [ ] Install and launch the CIA in AzaharPlus.
 - [ ] Test menu controls and exit behavior in the emulator.
 
-**Exit criteria:** VirtuaLuma installs and launches from the emulated HOME Menu without requiring Luma3DS files.
-
 ## Phase 2 — First application features
 - [x] Add an in-app diagnostics page for basic application state.
 - [x] Add an About page.
 - [x] Add clean exit behavior.
+- [x] Add guest-side detection of the optional AzaharPlus host bridge.
+- [x] Display bridge protocol and capability information.
 - [ ] Add persistent local preferences.
-- [ ] Add more useful, verifiable diagnostics.
 - [ ] Add screenshots and a reproducible emulator test checklist.
 
-**Exit criteria:** a user can launch the app, navigate its pages, view diagnostics, and exit cleanly.
+## Phase 3 — Guest-to-host bridge and compatibility research
+- [x] Audit selected Luma3DS components against AzaharPlus source.
+- [x] Identify the existing AzaharPlus PLG_LDR implementation.
+- [x] Define a shared C/C++ IPC protocol.
+- [x] Implement the guest-visible `vlu:U` HLE service.
+- [x] Implement the CIA-side IPC client.
+- [x] Expose read-only PLG_LDR status through the bridge.
+- [x] Add a helper to apply the AzaharPlus source patch.
+- [x] Add CI that checks the patch against the current AzaharPlus branch.
+- [ ] Compile the host integration against a pinned AzaharPlus revision.
+- [ ] Install and run the CIA in the patched AzaharPlus build.
+- [ ] Test fallback behavior in an unpatched build.
 
-## Phase 3 — Compatibility research
-- [ ] Create a homebrew compatibility test format.
-- [ ] Build a small reproducible test matrix.
-- [ ] Separate app-level diagnostics from emulator-side capabilities.
-- [ ] Identify which proposed features require AzaharPlus cooperation.
-- [ ] Pin the AzaharPlus revision before testing the optional host adapter.
-
-## Phase 4 — Expanded features
-- [ ] Add carefully scoped compatibility checks.
-- [ ] Evaluate optional emulator-side integration for features unavailable to ordinary apps.
-- [ ] Design a settings interface inspired by the usability of Rosalina.
+## Phase 4 — Expanded Luma-inspired features
+- [ ] Build a reproducible homebrew compatibility test matrix.
+- [ ] Expose additional existing AzaharPlus capabilities through reviewed read-only commands.
+- [ ] Evaluate host-side overlay UI inspired by Rosalina.
+- [ ] Evaluate per-title settings and compatibility controls.
 - [ ] Publish compatibility reports for tested homebrew.
 
 ## Release policy
