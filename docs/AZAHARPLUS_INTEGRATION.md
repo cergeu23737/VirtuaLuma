@@ -24,7 +24,7 @@ Use the exact AzaharPlus branch/revision being built. The integration must be co
 
 1. Clone/build AzaharPlus from its `AzaharPlus` branch.
 2. Apply the integration hook with `sh /path/to/VirtuaLuma/integrations/azaharplus/apply_patch.sh /path/to/AzaharPlus`. The script checks the patch before applying it. It adds the service header to `src/core/core.cpp` and calls `VirtuaLuma::Install(*this)` immediately after `Service::Init(...)`.
-3. Configure AzaharPlus with `-DVIRTUALUMA_SOURCE_DIR=/absolute/path/to/VirtuaLuma`. The patch adds the conditional `add_subdirectory()` hook to `src/core/CMakeLists.txt`.
+3. For desktop builds, configure AzaharPlus with `-DVIRTUALUMA_SOURCE_DIR=/absolute/path/to/VirtuaLuma`. For Android Gradle builds, set the `VIRTUALUMA_SOURCE_DIR` environment variable to the VirtuaLuma repository path; the patch forwards it to CMake.
 4. Reconfigure and rebuild AzaharPlus.
 5. Build/install the latest VirtuaLuma CIA. Its RSF allows `srv:` and `vlu:U`.
 6. Launch VirtuaLuma and open Diagnostics. A compatible host build should report **AzaharPlus bridge: CONNECTED**, protocol 1.0.0, and PLG_LDR state if that service is available.
