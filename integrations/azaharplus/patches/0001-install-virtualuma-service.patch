@@ -13,3 +13,15 @@ diff --git a/src/core/core.cpp b/src/core/core.cpp
      Service::Init(*this, loading_title_id, lle_modules, !app_loader->DoingInitialSetup());
 +    VirtuaLuma::Install(*this);
  #ifdef ENABLE_GDBSTUB
+diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
+--- a/src/core/CMakeLists.txt
++++ b/src/core/CMakeLists.txt
+@@ -585,3 +585,8 @@
+ if (CITRA_USE_PRECOMPILED_HEADERS)
+     target_precompile_headers(citra_core PRIVATE precompiled_headers.h)
+ endif()
++
++if(DEFINED VIRTUALUMA_SOURCE_DIR AND EXISTS "${VIRTUALUMA_SOURCE_DIR}/integrations/azaharplus/CMakeLists.txt")
++    add_subdirectory("${VIRTUALUMA_SOURCE_DIR}/integrations/azaharplus"
++                     "${CMAKE_BINARY_DIR}/virtualuma-azaharplus")
++endif()
