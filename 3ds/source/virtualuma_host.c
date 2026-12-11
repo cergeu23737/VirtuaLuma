@@ -2,6 +2,7 @@
 
 #define VIRTUALUMA_SERVICE_NAME "vlu:U"
 #define VIRTUALUMA_BRIDGE_MAGIC 0x564C554D
+#define VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS (1u << 1)
 
 static Result send_command(Handle service, u32 command_id, u32* response) {
     u32* command_buffer = getThreadCommandBuffer();
@@ -23,10 +24,15 @@ static Result send_command(Handle service, u32 command_id, u32* response) {
     return 0;
 }
 
-Result virtualuma_host_probe(u32* protocol_version, u32* capabilities) {
-    if (protocol_version == NULL || capabilities == NULL) {
+Result virtualuma_host_probe(u32* protocol_version, u32* capabilities,
+                             u32* plugin_loader_flags) {
+    if (protocol_version == NULL || capabilities == NULL || plugin_loader_flags == NULL) {
         return (Result)-1;
     }
+
+    *protocol_version = 0;
+    *capabilities = 0;
+    *plugin_loader_flags = 0;
 
     Result result = srvInit();
     if (R_FAILED(result)) {
@@ -63,6 +69,10 @@ Result virtualuma_host_probe(u32* protocol_version, u32* capabilities) {
     }
     if (R_SUCCEEDED(result) && magic != VIRTUALUMA_BRIDGE_MAGIC) {
         result = (Result)-1;
+    }
+    if (R_SUCCEEDED(result) &&
+        (*capabilities & VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS) != 0) {
+        result = send_command(service, 0x0004, plugin_loader_flags);
     }
 
     if (R_SUCCEEDED(result)) {
