@@ -23,7 +23,7 @@ Capability bit 0 means the bridge handshake is available. Capability bit 1 means
 Use the exact AzaharPlus branch/revision being built. The integration must be compiled into AzaharPlus because an ordinary CIA cannot directly access the emulator process.
 
 1. Clone/build AzaharPlus from its `AzaharPlus` branch.
-2. Apply `patches/0001-install-virtualuma-service.patch` to AzaharPlus. The patch adds the service header to `src/core/core.cpp` and calls `VirtuaLuma::Install(*this)` immediately after `Service::Init(...)`.
+2. Apply the integration hook with `sh /path/to/VirtuaLuma/integrations/azaharplus/apply_patch.sh /path/to/AzaharPlus`. The script checks the patch before applying it. It adds the service header to `src/core/core.cpp` and calls `VirtuaLuma::Install(*this)` immediately after `Service::Init(...)`.
 3. In AzaharPlus `src/core/CMakeLists.txt`, after `citra_core` is declared, add:
 
    ```cmake
