@@ -1,21 +1,30 @@
-# 3DS application scaffold
+# 3DS application
 
-This directory contains the first native 3DS homebrew application entry point.
+This directory contains the first navigable VirtuaLuma homebrew application.
 
 ## Requirements
 
-- devkitPro with devkitARM
-- libctru
-- AzaharPlus for emulator testing
+Install devkitPro with the devkitARM and 3DS development packages, including libctru. Follow the official devkitPro setup instructions for your operating system.
 
 ## Build
 
-From this directory, run:
+From this directory:
 
 ```sh
 make
 ```
 
-The devkitPro 3DS rules produce development artifacts such as the ELF and 3DSX. The installable CIA packaging step is being prepared separately; see [CIA_APPLICATION_PLAN.md](../docs/CIA_APPLICATION_PLAN.md).
+The devkitPro rules generate development outputs (ELF and 3DSX) under `build/`. The current CI pipeline does not yet produce a CIA.
 
-The initial application is intentionally simple: it displays the VirtuaLuma title and exits when START is pressed. It does not need or load Luma3DS files.
+## Controls
+
+- **A** — open Diagnostics
+- **X** — open About
+- **B** — return to the home screen
+- **START** — exit
+
+The diagnostics page reports only checks available to the application itself. It does not imply privileged system access.
+
+## CIA packaging
+
+CIA packaging is intentionally a separate milestone. It requires valid application metadata, an SMDH/icon, a banner, and a correctly built NCCH/CXI before the CIA container can be assembled. Do not rename a 3DSX file to `.cia`; that does not create an installable CIA. See [the packaging plan](../docs/CIA_APPLICATION_PLAN.md).
