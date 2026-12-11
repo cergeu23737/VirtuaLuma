@@ -33,6 +33,7 @@ See:
 - [AzaharPlus feasibility audit](docs/AZAHARPLUS_AUDIT.md)
 - [AzaharPlus integration and guest bridge](docs/AZAHARPLUS_INTEGRATION.md)
 - [Luma3DS compatibility map](docs/LUMA_COMPATIBILITY_MAP.md)
+- [Runtime testing checklist](docs/TESTING_CHECKLIST.md)
 - [Roadmap](ROADMAP.md)
 
 ## Non-goals
