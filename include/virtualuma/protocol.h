@@ -14,6 +14,8 @@
 
 #define VIRTUALUMA_CAP_BRIDGE_HANDSHAKE       (1u << 0)
 #define VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS   (1u << 1)
+#define VIRTUALUMA_CAP_LAYEREDFS               (1u << 2)
+#define VIRTUALUMA_CAP_CHEAT_ENGINE            (1u << 3)
 
 #define VIRTUALUMA_PLUGIN_LOADER_AVAILABLE           (1u << 0)
 #define VIRTUALUMA_PLUGIN_LOADER_ENABLED             (1u << 1)
