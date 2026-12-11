@@ -1,4 +1,5 @@
 #include <3ds.h>
+#include <stdbool.h>
 #include <stdio.h>
 
 #include "virtualuma_host.h"
