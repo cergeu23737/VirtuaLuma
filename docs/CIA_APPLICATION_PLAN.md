@@ -1,55 +1,44 @@
 # VirtuaLuma as an installable CIA application
 
-**Architecture decision:** the primary user-facing VirtuaLuma prototype will be a standalone Nintendo 3DS homebrew application packaged as a `.cia` for installation in AzaharPlus. It will not require the original Luma3DS archive, `boot.firm`, or a Luma3DS CIA.
+**Architecture decision:** the primary user-facing VirtuaLuma prototype is a standalone Nintendo 3DS homebrew application packaged as a `.cia` for installation in AzaharPlus. It does not require the original Luma3DS archive, `boot.firm`, or a Luma3DS CIA.
 
-## What this means
+## What is now implemented
 
-- VirtuaLuma is launched from the emulated HOME Menu like a normal application.
-- The application owns its interface, settings, diagnostics, and compatibility checks.
-- The first milestone is a small bootable application with a clear VirtuaLuma title screen and a diagnostics page.
-- A CIA is an installable application package. It does not automatically grant custom-firmware privileges or replace emulator system services.
+- Native libctru application entry point.
+- Dual-screen menu with Main Menu, Diagnostics, and About pages.
+- Button navigation and clean exit.
+- Original project-generated 48×48 icon, 256×128 banner, and short banner chime.
+- Project-owned RSF package profile with a narrow ordinary-app service and SVC set.
+- Reproducible CI build of ELF, 3DSX, SMDH, BNR, and CIA.
+- Pinned makerom and bannertool downloads with SHA-256 verification.
 
-## Important capability boundary
+The successful CIA build is available from the [GitHub Actions run](https://github.com/cergeu23737/VirtuaLuma/actions/runs/48860981635) as the `virtualuma-3ds-homebrew` artifact.
 
-A normal homebrew CIA runs with the permissions and services made available to an ordinary 3DS application. It cannot automatically behave like Luma3DS' privileged system components.
+## Capability boundary
 
-Therefore, features are split into two groups:
+A CIA is an installable application package. It does not automatically grant custom-firmware privileges or replace emulator system services.
+
+A normal homebrew CIA runs with ordinary application permissions. VirtuaLuma's current package profile requests only application lifecycle, graphics, and input services. It deliberately does not request privileged Backdoor or ControlProcessMemory SVCs.
 
 ### In-app features
 
-These are appropriate for the first CIA prototype:
 - VirtuaLuma title screen and navigation.
-- Application and emulator information that can be queried through documented interfaces.
-- Read-only diagnostics and compatibility report display.
-- Local VirtuaLuma preferences and help/about pages.
-- Safe tests of services available to an ordinary application.
+- Basic application-level diagnostics.
+- About and version information.
+- Future local preferences and compatibility reports.
 
 ### Emulator-side features (later, optional)
 
 Some Luma3DS-inspired capabilities require emulator cooperation or privileged virtual-system integration. They cannot be implemented merely by putting more code into a normal CIA. If a feature needs host-side access, it must be designed as a documented AzaharPlus extension or emulator change, with the CIA acting as its user interface where appropriate.
 
-## Build pipeline
+The existing `integrations/azaharplus/` adapter remains an optional read-only research experiment. It is not required to build or launch the CIA and is not yet a working app-to-emulator bridge.
 
-The intended development toolchain is devkitPro/devkitARM with libctru for the 3DS application, plus bannertool and makerom for application metadata and CIA packaging.
+## Remaining acceptance tests
 
-The build should produce:
-1. An ELF executable for debugging.
-2. A `.3dsx` homebrew build for quick iteration.
-3. An installable `.cia` package for AzaharPlus testing.
+- Install the generated CIA in AzaharPlus.
+- Confirm it appears in the emulated HOME Menu.
+- Launch the application.
+- Verify both screens, controls, diagnostics page, and clean exit.
+- Record AzaharPlus version, platform, and test result.
 
-No Nintendo firmware, keys, or commercial content should be bundled. The project must create its own icon, banner, metadata, and application code.
-
-## Existing host adapter experiment
-
-The files under `integrations/azaharplus/` are retained as an optional research experiment. They are not required to build or launch the CIA and are not the primary product architecture. Their internal AzaharPlus API usage must be tested against a pinned emulator revision before being described as supported.
-
-## First runnable milestone
-
-The first CIA milestone is deliberately modest:
-- Launch from HOME Menu.
-- Display a VirtuaLuma splash/title and a simple menu.
-- Show an in-app diagnostics page.
-- Exit cleanly.
-- Build reproducibly in CI once the 3DS toolchain and packaging assets are available.
-
-This is a real application launch milestone, not a claim that the full Luma3DS feature set has been ported.
+The CIA has been generated and verified by CI, but installation and runtime behavior in AzaharPlus are not yet confirmed.
