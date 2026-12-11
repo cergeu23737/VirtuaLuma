@@ -25,7 +25,8 @@ jobs:
           ref: AzaharPlus
           path: AzaharPlus
 
-      - name: Verify integration patch applies
-        run: |
-          git -C AzaharPlus apply --check \
-            "$GITHUB_WORKSPACE/integrations/azaharplus/patches/0001-install-virtualuma-service.patch"
+      - name: Apply integration patch with project helper
+        run: sh integrations/azaharplus/apply_patch.sh AzaharPlus
+
+      - name: Verify the expected host hook was added
+        run: grep -q "VirtuaLuma::Install(\\*this)" AzaharPlus/src/core/core.cpp
