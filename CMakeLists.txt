@@ -18,7 +18,16 @@ endif()
 
 if(VIRTUALUMA_BUILD_TESTS)
     enable_testing()
+
     add_test(NAME virtualuma_self_test COMMAND virtualuma --self-test)
+
+    add_executable(virtualuma_adapter_test
+        tests/adapter_test.cpp
+        src/adapter.cpp
+    )
+    target_include_directories(virtualuma_adapter_test PRIVATE include)
+    target_compile_features(virtualuma_adapter_test PRIVATE cxx_std_17)
+    add_test(NAME virtualuma_adapter_test COMMAND virtualuma_adapter_test)
 endif()
 
 install(TARGETS virtualuma RUNTIME DESTINATION bin)
