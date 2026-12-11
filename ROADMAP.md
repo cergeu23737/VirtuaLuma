@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current phase:** 0 — project setup and feasibility research.
+**Current phase:** 3 — standalone diagnostic prototype (integration not yet started).
 
 ## Phase 0 — Documentation
 - [x] Create project repository overview.
@@ -14,7 +14,7 @@
 - [ ] Identify system-service dispatch and registration.
 - [ ] Identify process and filesystem abstractions.
 - [ ] Identify configuration and UI extension points.
-- [ ] Publish a source-linked feasibility report.
+- [x] Publish a source-linked feasibility report (`docs/AZAHARPLUS_AUDIT.md`).
 
 **Exit criteria:** the team can name the exact integration points and explain which proposed features are technically feasible.
 
@@ -27,10 +27,11 @@
 **Exit criteria:** one documented compatibility gap can be reproduced with a test.
 
 ## Phase 3 — Minimal prototype
-- [ ] Implement one emulator-native compatibility feature.
-- [ ] Add logging and configuration.
-- [ ] Add regression tests.
-- [ ] Test on supported AzaharPlus builds.
+- [x] Create a standalone C++17 diagnostic CLI scaffold.
+- [x] Add JSON report output and version/help commands.
+- [x] Add a built-in self-test and CTest registration.
+- [ ] Identify and implement a safe, documented AzaharPlus integration boundary.
+- [ ] Test inside supported AzaharPlus builds.
 
 **Exit criteria:** a prototype demonstrates a measurable, repeatable improvement.
 
