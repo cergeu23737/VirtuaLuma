@@ -39,13 +39,13 @@ That means the original Luma3DS `boot.firm` cannot simply be installed as an ord
 | Virtual Overlay | Optional diagnostics and settings UI inspired by Rosalina | Research |
 | Test Suite | Reproducible compatibility tests and reports | Initial self-test |
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial design and [ROADMAP.md](ROADMAP.md) for milestones.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial design, [docs/ADAPTER_API.md](docs/ADAPTER_API.md) for the runtime boundary, and [ROADMAP.md](ROADMAP.md) for milestones.
 
 ## Current limitations
 
 VirtuaLuma 0.0.1-alpha currently runs as a standalone command-line program. It can print its version, emit a JSON diagnostic report, and run a built-in self-test. The report deliberately marks AzaharPlus connectivity and service checks as `not-tested`: this prototype does not attach to or modify an emulator process.
 
-The source audit is documented in [docs/AZAHARPLUS_AUDIT.md](docs/AZAHARPLUS_AUDIT.md). The inspected integration points are internal AzaharPlus implementation boundaries, not a stable public plugin API. No compatibility percentage or supported application list is claimed.
+The source audit is documented in [docs/AZAHARPLUS_AUDIT.md](docs/AZAHARPLUS_AUDIT.md). The read-only adapter contract and standalone implementation are now part of the codebase; the AzaharPlus in-process bridge is still future work. The inspected integration points are internal AzaharPlus implementation boundaries, not a stable public plugin API. No compatibility percentage or supported application list is claimed.
 
 ## Upstream project and licensing
 
