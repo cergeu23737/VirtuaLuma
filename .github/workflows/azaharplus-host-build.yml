@@ -45,4 +45,4 @@ jobs:
             -DVIRTUALUMA_SOURCE_DIR="$GITHUB_WORKSPACE"
 
       - name: Compile citra_core with VirtuaLuma
-        run: cmake --build AzaharPlus/build --target citra_core --parallel 2
+        run: cmake --build AzaharPlus/build --target citra_core --parallel 4
