@@ -30,28 +30,49 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Build 3DS application
-        run: make --directory=3ds
-      - name: Inspect CIA packaging tools
+      - name: Install CIA packaging dependencies
         run: |
-          for tool in makerom bannertool cxitool smdhtool; do
-            if command -v "$tool" >/dev/null 2>&1; then
-              echo "$tool: $(command -v "$tool")"
-            else
-              echo "$tool: not installed"
-            fi
-          done
+          apt-get update
+          apt-get install -y --no-install-recommends curl unzip python3 ca-certificates
+      - name: Install makerom
+        env:
+          MAKEROM_URL: https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18.3/makerom-v0.18.3-ubuntu_x86_64.zip
+          MAKEROM_SHA256: 6f36f77946742d2b8286a92d887e845e06d430998ed4a9c4856d8ea2d4eebd6f
+        run: |
+          curl -fsSL -o /tmp/makerom.zip "$MAKEROM_URL"
+          echo "$MAKEROM_SHA256  /tmp/makerom.zip" | sha256sum -c -
+          unzip -o /tmp/makerom.zip -d /usr/local/bin
+          chmod +x /usr/local/bin/makerom
+          makerom 2>&1 | head -2 || true
+      - name: Install bannertool
+        env:
+          BANNERTOOL_URL: https://github.com/Epicpkmn11/bannertool/releases/download/v1.2.2/bannertool.zip
+          BANNERTOOL_SHA256: e4259c08fe8944ebadd5f4b96f9a8603e5427338074cfc46323fbbc3410d51ed
+        run: |
+          curl -fsSL -o /tmp/bannertool.zip "$BANNERTOOL_URL"
+          echo "$BANNERTOOL_SHA256  /tmp/bannertool.zip" | sha256sum -c -
+          unzip -oj /tmp/bannertool.zip 'linux-x86_64/bannertool' -d /usr/local/bin
+          chmod +x /usr/local/bin/bannertool
+          bannertool 2>&1 | grep -q makebanner
+      - name: Generate original app artwork and banner audio
+        run: python3 3ds/meta/generate_assets.py
+      - name: Build 3DS CIA and development outputs
+        run: make --directory=3ds cia
       - name: Verify build outputs
         run: |
+          test -s 3ds/virtualuma.cia
           test -s 3ds/virtualuma.3dsx
           test -s 3ds/virtualuma.elf
           test -s 3ds/virtualuma.smdh
+          test -s 3ds/virtualuma.bnr
       - name: Upload homebrew build
         uses: actions/upload-artifact@v4
         with:
           name: virtualuma-3ds-homebrew
           path: |
+            3ds/virtualuma.cia
             3ds/virtualuma.3dsx
             3ds/virtualuma.elf
             3ds/virtualuma.smdh
+            3ds/virtualuma.bnr
           if-no-files-found: error
