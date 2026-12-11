@@ -1,5 +1,6 @@
 # VirtuaLuma normal homebrew application package.
-# This profile intentionally requests only the services needed by the app UI.
+# This profile intentionally requests only the services needed by the app UI
+# and the optional, read-only emulator handshake.
 
 BasicInfo:
   Title       : VirtuaLuma
@@ -40,8 +41,7 @@ AccessControlInfo:
   RunnableOnSleep              : false
   SpecialMemoryArrange         : true
 
-  # Ordinary application SVCs used by libctru graphics, input and scheduling.
-  # Privileged Backdoor and ControlProcessMemory SVCs are deliberately absent.
+  # Ordinary application SVCs. No privileged firmware or kernel SVCs.
   SystemCallAccess:
     ControlMemory: 1
     QueryMemory: 2
@@ -90,11 +90,13 @@ AccessControlInfo:
     Break: 60
     OutputDebugString: 61
 
-  # Only the application lifecycle, graphics, input and service-manager ports.
+  # srv: is needed to obtain a handle to the optional vlu:U service.
   ServiceAccessControl:
     - APT:U
     - gsp::Gpu
     - hid:USER
+    - srv:
+    - vlu:U
 
 SystemControlInfo:
   SaveDataSize     : 0KB
