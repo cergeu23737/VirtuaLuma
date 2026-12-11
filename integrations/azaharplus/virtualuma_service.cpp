@@ -14,17 +14,13 @@ SERIALIZE_EXPORT_IMPL(VirtuaLuma::VirtuaLumaService)
 SERVICE_CONSTRUCT_IMPL(VirtuaLuma::VirtuaLumaService)
 
 namespace VirtuaLuma {
-namespace {
-
-} // namespace
-
 VirtuaLumaService::VirtuaLumaService(Core::System& system_)
     : ServiceFramework{VIRTUALUMA_SERVICE_NAME, 4}, system(system_) {
     static const FunctionInfo functions[] = {
-        {0x0001, &VirtuaLumaService::GetProtocolVersion, "GetProtocolVersion"},
-        {0x0002, &VirtuaLumaService::GetCapabilities, "GetCapabilities"},
-        {0x0003, &VirtuaLumaService::Ping, "Ping"},
-        {0x0004, &VirtuaLumaService::GetPluginLoaderStatus, "GetPluginLoaderStatus"},
+        {VIRTUALUMA_CMD_GET_PROTOCOL_VERSION, &VirtuaLumaService::GetProtocolVersion, "GetProtocolVersion"},
+        {VIRTUALUMA_CMD_GET_CAPABILITIES, &VirtuaLumaService::GetCapabilities, "GetCapabilities"},
+        {VIRTUALUMA_CMD_PING, &VirtuaLumaService::Ping, "Ping"},
+        {VIRTUALUMA_CMD_GET_PLUGIN_STATUS, &VirtuaLumaService::GetPluginLoaderStatus, "GetPluginLoaderStatus"},
     };
     RegisterHandlers(functions);
 }
