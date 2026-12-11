@@ -34,7 +34,8 @@ void VirtuaLumaService::GetProtocolVersion(Kernel::HLERequestContext& ctx) {
 }
 
 void VirtuaLumaService::GetCapabilities(Kernel::HLERequestContext& ctx) {
-    u32 capabilities = VIRTUALUMA_CAP_BRIDGE_HANDSHAKE;
+    u32 capabilities = VIRTUALUMA_CAP_BRIDGE_HANDSHAKE |
+                       VIRTUALUMA_CAP_LAYEREDFS | VIRTUALUMA_CAP_CHEAT_ENGINE;
     if (::Service::PLGLDR::GetService(system)) {
         capabilities |= VIRTUALUMA_CAP_PLUGIN_LOADER_STATUS;
     }
