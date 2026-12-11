@@ -23,7 +23,7 @@ Capability bit 0 means the bridge handshake is available. Capability bit 1 means
 Use the exact AzaharPlus branch/revision being built. The integration must be compiled into AzaharPlus because an ordinary CIA cannot directly access the emulator process.
 
 1. Clone/build AzaharPlus from its `AzaharPlus` branch.
-2. Apply the integration hook with `sh /path/to/VirtuaLuma/integrations/azaharplus/apply_patch.sh /path/to/AzaharPlus`. The script checks the patch before applying it. It adds the service header to `src/core/core.cpp` and calls `VirtuaLuma::Install(*this)` immediately after `Service::Init(...)`.
+2. Apply the integration hook with `sh /path/to/VirtuaLuma/integrations/azaharplus/apply_patch.sh /path/to/AzaharPlus`. The script checks the patch before applying it. It guards the `src/core/core.cpp` include and installation call behind `VIRTUALUMA_ENABLED`; the integration CMake file defines that macro only when the VirtuaLuma source path is supplied. It also adds the optional CMake and Android Gradle source-path hooks.
 3. For desktop builds, configure AzaharPlus with `-DVIRTUALUMA_SOURCE_DIR=/absolute/path/to/VirtuaLuma`. For Android Gradle builds, set the `VIRTUALUMA_SOURCE_DIR` environment variable to the VirtuaLuma repository path; the patch forwards it to CMake.
 4. Reconfigure and rebuild AzaharPlus.
 5. Build/install the latest VirtuaLuma CIA. Its RSF allows `srv:` and `vlu:U`.
