@@ -1,0 +1,59 @@
+name: AzaharPlus Android integration build
+
+on:
+  push:
+    paths:
+      - "integrations/azaharplus/**"
+      - "include/virtualuma/**"
+      - ".github/workflows/azaharplus-android-build.yml"
+  pull_request:
+    paths:
+      - "integrations/azaharplus/**"
+      - "include/virtualuma/**"
+      - ".github/workflows/azaharplus-android-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout VirtuaLuma
+        uses: actions/checkout@v4
+
+      - name: Checkout AzaharPlus with submodules
+        uses: actions/checkout@v4
+        with:
+          repository: AzaharPlus/AzaharPlus
+          ref: AzaharPlus
+          submodules: recursive
+          path: AzaharPlus
+
+      - name: Apply VirtuaLuma host integration
+        run: sh integrations/azaharplus/apply_patch.sh AzaharPlus
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install ccache apksigner -y
+          echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
+
+      - name: Build side-by-side AzaharPlus debug APK
+        working-directory: AzaharPlus/src/android
+        env:
+          VIRTUALUMA_SOURCE_DIR: ${{ github.workspace }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelWithDebInfo
+
+      - name: Upload patched Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: azaharplus-android-virtualuma
+          path: AzaharPlus/src/android/app/build/outputs/apk/relWithDebInfo/*.apk
+          if-no-files-found: error
