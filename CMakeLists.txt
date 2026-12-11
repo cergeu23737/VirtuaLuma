@@ -5,6 +5,7 @@ option(VIRTUALUMA_BUILD_TESTS "Enable the built-in self-test" ON)
 
 add_executable(virtualuma
     src/main.cpp
+    src/adapter.cpp
 )
 target_include_directories(virtualuma PRIVATE include)
 target_compile_features(virtualuma PRIVATE cxx_std_17)
