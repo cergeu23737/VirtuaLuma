@@ -34,7 +34,7 @@ std::string escape_json(const std::string& input) {
 
 virtualuma::Report make_report() {
     virtualuma::Report report;
-    report.version = VIRTUAlUMA_VERSION_STRING;
+    report.version = VIRTUALUMA_VERSION_STRING;
     report.runtime = "standalone";
     report.integration = "not-connected";
     report.checks = {
@@ -70,7 +70,7 @@ void print_report(const virtualuma::Report& report) {
 
 bool run_self_test() {
     const auto report = make_report();
-    if (report.version != VIRTUAlUMA_VERSION_STRING ||
+    if (report.version != VIRTUALUMA_VERSION_STRING ||
         report.runtime != "standalone" ||
         report.checks.size() != 4) {
         return false;
@@ -85,7 +85,7 @@ bool run_self_test() {
 }
 
 void print_help() {
-    std::cout << "VirtuaLuma " << VIRTUAlUMA_VERSION_STRING << "\n"
+    std::cout << "VirtuaLuma " << VIRTUALUMA_VERSION_STRING << "\n"
               << "Read-only standalone diagnostics prototype\n\n"
               << "Usage:\n"
               << "  virtualuma --version     Print version\n"
@@ -100,7 +100,7 @@ int main(int argc, char* argv[]) {
     const std::string command = argc > 1 ? argv[1] : "--help";
 
     if (command == "--version") {
-        std::cout << VIRTUAlUMA_VERSION_STRING << '\n';
+        std::cout << VIRTUALUMA_VERSION_STRING << '\n';
         return 0;
     }
     if (command == "--report") {
