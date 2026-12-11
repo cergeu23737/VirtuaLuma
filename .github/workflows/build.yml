@@ -65,6 +65,10 @@ jobs:
           test -s 3ds/virtualuma.elf
           test -s 3ds/virtualuma.smdh
           test -s 3ds/virtualuma.bnr
+      - name: Generate build checksums
+        run: |
+          cd 3ds
+          sha256sum virtualuma.cia virtualuma.3dsx virtualuma.elf virtualuma.smdh virtualuma.bnr > SHA256SUMS
       - name: Upload homebrew build
         uses: actions/upload-artifact@v4
         with:
@@ -75,4 +79,5 @@ jobs:
             3ds/virtualuma.elf
             3ds/virtualuma.smdh
             3ds/virtualuma.bnr
+            3ds/SHA256SUMS
           if-no-files-found: error
