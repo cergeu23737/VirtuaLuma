@@ -4,7 +4,7 @@
 
 VirtuaLuma is an experimental project investigating how selected Luma3DS capabilities and homebrew compatibility features could be implemented natively for the **AzaharPlus** emulator environment.
 
-> **Project status: Pre-alpha / research.** No working port or jailbreak implementation exists yet. The repository currently contains project documentation and an initial engineering plan.
+> **Project status: 0.0.1-alpha.** A standalone, read-only diagnostic CLI prototype is now present. It is not yet connected to AzaharPlus and does not implement Luma3DS or system-service compatibility.
 
 ## Why VirtuaLuma?
 
@@ -32,20 +32,20 @@ That means the original Luma3DS `boot.firm` cannot simply be installed as an ord
 
 | Component | Responsibility | Status |
 |---|---|---|
-| Compatibility Core | Host-side layer for selected virtual system interfaces | Planned |
+| Compatibility Core | Host-side layer for selected virtual system interfaces | Prototype scaffold |
 | Service Adapters | Map documented system services to emulator capabilities | Research |
 | Homebrew Compatibility | Diagnose and address missing interfaces used by homebrew | Planned |
 | Virtual Settings | Persistent VirtuaLuma configuration | Planned |
 | Virtual Overlay | Optional diagnostics and settings UI inspired by Rosalina | Research |
-| Test Suite | Reproducible compatibility tests and reports | Planned |
+| Test Suite | Reproducible compatibility tests and reports | Initial self-test |
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial design and [ROADMAP.md](ROADMAP.md) for milestones.
 
 ## Current limitations
 
-VirtuaLuma is at the documentation and feasibility stage. The exact AzaharPlus integration points have not yet been verified. No compatibility percentage, supported application list, or release date is claimed.
+VirtuaLuma 0.0.1-alpha currently runs as a standalone command-line program. It can print its version, emit a JSON diagnostic report, and run a built-in self-test. The report deliberately marks AzaharPlus connectivity and service checks as `not-tested`: this prototype does not attach to or modify an emulator process.
 
-The first implementation milestone depends on inspecting the exact AzaharPlus source revision and identifying its system-service, process, storage, and UI boundaries.
+The source audit is documented in [docs/AZAHARPLUS_AUDIT.md](docs/AZAHARPLUS_AUDIT.md). The inspected integration points are internal AzaharPlus implementation boundaries, not a stable public plugin API. No compatibility percentage or supported application list is claimed.
 
 ## Upstream project and licensing
 
