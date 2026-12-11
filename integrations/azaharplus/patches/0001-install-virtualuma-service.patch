@@ -28,7 +28,10 @@ diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
 diff --git a/src/android/app/build.gradle.kts b/src/android/app/build.gradle.kts
 --- a/src/android/app/build.gradle.kts
 +++ b/src/android/app/build.gradle.kts
-@@ -86,1 +86,2 @@
+@@ -84,4 +84,5 @@
+                     "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON", // Support Android 15 16KiB page
+                     // sizes
 -                    "-DENABLE_GDBSTUB=OFF" // Disable GDB stub
 +                    "-DENABLE_GDBSTUB=OFF", // Disable GDB stub
 +                    "-DVIRTUALUMA_SOURCE_DIR=${System.getenv("VIRTUALUMA_SOURCE_DIR") ?: ""}"
+                 )
