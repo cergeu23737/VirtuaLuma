@@ -60,9 +60,9 @@ static void draw_page(Page page) {
         if (host_connected) {
             printf("  AzaharPlus bridge: CONNECTED\n");
             printf("  Protocol: %u.%u.%u\n",
-                   (host_protocol >> 16) & 0xFF,
-                   (host_protocol >> 8) & 0xFF,
-                   host_protocol & 0xFF);
+                   (unsigned int)((host_protocol >> 16) & 0xFF),
+                   (unsigned int)((host_protocol >> 8) & 0xFF),
+                   (unsigned int)(host_protocol & 0xFF));
             printf("  Capabilities: 0x%08lX\n", (unsigned long)host_capabilities);
         } else {
             printf("  AzaharPlus bridge: NOT DETECTED\n");
