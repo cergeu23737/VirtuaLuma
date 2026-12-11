@@ -95,7 +95,6 @@ AccessControlInfo:
     - APT:U
     - gsp::Gpu
     - hid:USER
-    - srv:
 
 SystemControlInfo:
   SaveDataSize     : 0KB
