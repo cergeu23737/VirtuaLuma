@@ -15,13 +15,13 @@ constexpr u32 ProtocolPatch = 0;
 constexpr u32 CapabilityBridgeHandshake = 1u << 0;
 constexpr u32 BridgeMagic = 0x564C554D; // "VLUM"
 
-class Service final : public Service::ServiceFramework<Service> {
+class VirtuaLumaService final : public ::Service::ServiceFramework<VirtuaLumaService> {
 public:
-    Service() : ServiceFramework{"vlu:U", 4} {
+    VirtuaLumaService() : ServiceFramework{"vlu:U", 4} {
         static const FunctionInfo functions[] = {
-            {0x0001, &Service::GetProtocolVersion, "GetProtocolVersion"},
-            {0x0002, &Service::GetCapabilities, "GetCapabilities"},
-            {0x0003, &Service::Ping, "Ping"},
+            {0x0001, &VirtuaLumaService::GetProtocolVersion, "GetProtocolVersion"},
+            {0x0002, &VirtuaLumaService::GetCapabilities, "GetCapabilities"},
+            {0x0003, &VirtuaLumaService::Ping, "Ping"},
         };
         RegisterHandlers(functions);
     }
@@ -51,7 +51,7 @@ private:
 } // namespace
 
 void Install(Core::System& system) {
-    auto service = std::make_shared<Service>();
+    auto service = std::make_shared<VirtuaLumaService>();
     service->InstallAsService(system.ServiceManager());
 }
 
