@@ -3,6 +3,7 @@
 #include <memory>
 
 #include "core/hle/ipc_helpers.h"
+#include "core/hle/result.h"
 #include "core/hle/service/service.h"
 #include "core/hle/service/sm/sm.h"
 
