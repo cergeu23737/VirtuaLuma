@@ -30,6 +30,7 @@ jobs:
 
       - name: Verify the expected host hooks were added
         run: |
+          grep -Fq "VIRTUALUMA_ENABLED" AzaharPlus/src/core/core.cpp
           grep -Fq "VirtuaLuma::Install(*this)" AzaharPlus/src/core/core.cpp
           grep -Fq "VIRTUALUMA_SOURCE_DIR" AzaharPlus/src/core/CMakeLists.txt
           grep -Fq "VIRTUALUMA_SOURCE_DIR" AzaharPlus/src/android/app/build.gradle.kts
